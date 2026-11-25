@@ -37,15 +37,16 @@ site (adityadahake.com) IS publicly readable, so Claude can and should verify th
 3. Explain what changed in plain, non-technical language. No jargon. The owner is a designer.
 4. Work section by section, one at a time.
 
-### Protected elements — never modify these
+### Protected elements — never modify without the owner asking
+
+The v2 redesign (Nov 2026, requested by the owner as a full rebuild) replaced the old hero canvas,
+ARC scan-line and motion files. What to keep stable now:
 
 | Element | Location |
 |---|---|
-| Hero canvas particle network | `Hero.jsx` — the `<canvas ref={netRef}>` and its `useEffect` draw loop |
-| Lenis smooth scroll | `SmoothScroll.jsx` — duration, easing, and anchor-intercept logic |
-| ARC scan-line sweep | `ProjectARC.jsx` — the `motion.div` with `top: ['0%','100%']` animation |
-| Motion architecture | `lib/motion.js` tokens; `Reveal.jsx`; `ScrollFX.jsx` — easing curves, `RiseIn`, `Unwrap` |
-| Dark theme | `globals.css (:root)` — all `--bg`, `--ink`, `--accent`, `--live` custom properties |
+| Lenis smooth scroll | `SmoothScroll.jsx` — duration, easing, anchor-intercept logic |
+| Colour + type tokens | `globals.css (:root)` — `--paper`, `--ink`, `--signal`, `--night`, fonts |
+| Facts in the content files | `content/work.js`, `content/site.js`, `lib/roles.js` — never add a number that isn't true |
 
 ---
 
@@ -61,74 +62,76 @@ No test suite exists. There is no CI configuration.
 
 ## Stack
 
-Next.js 14 (App Router), React 18, Tailwind CSS, Framer Motion, Lenis (smooth scroll). All pages are `'use client'`. No server components, no API routes, no database.
+Next.js 14 (App Router), React 18, Framer Motion, Lenis. Fonts are bundled (Geist Sans, Geist Mono
+via the `geist` package; Instrument Serif via `@fontsource`) — no Google Fonts request.
+`@vercel/analytics` is mounted in `layout.jsx`.
 
-## Project Layout
+## Project layout (v2 — "The Briefing")
 
 ```
 app/
-  layout.jsx          — root HTML, metadata, Google Fonts import
-  page.jsx            — homepage orchestrator
-  globals.css         — all CSS custom properties, global classes, responsive utilities
-  work/arc/page.jsx   — ARC case study (~614 lines, self-contained)
-  work/indhi/page.jsx — INDHI case study (~594 lines, self-contained)
-  work/trumac/page.jsx — TruMac case study (~513 lines, self-contained)
-components/           — one file per section
-lib/motion.js         — shared Framer Motion tokens (EXPO, EASE, DUR, reveal(), stagger())
-public/arc/ indhi/ trumac/ logos/ — static images and logos
+  layout.jsx            — fonts, metadata, Nav + StatusBar + CommandBar (Ask) + Analytics
+  page.jsx              — homepage → components/HomePage.jsx
+  for/[role]/page.jsx   — application links (/for/fintech …), same homepage with a role preset
+  work/[slug]/page.jsx  — ONE template for every case study → components/CaseStudy.jsx
+  opengraph-image.jsx   — share card
+  globals.css           — every style, by section, plus tokens in :root
+content/
+  work.js               — the five projects: index row data, 60-second read, chapters made of blocks
+  site.js               — person, logos, method, archive, engagements, Ask answers
+lib/roles.js            — roles: order of projects, map nodes lit, the reply in the opening chat
+components/
+  Chrome.jsx            — Nav (mix-blend difference) and StatusBar (bottom status line)
+  Opening.jsx           — hero: headline, conversation, system map
+  WorkIndex.jsx         — big-type project index, re-orders by role, cursor preview
+  Proof.jsx             — night section: before/after factsheet + pinned horizontal screen reel
+  Sections.jsx          — Credentials, Method, Archive, Engagements, Closing
+  CaseStudy.jsx         — case-study template and its block types
+  ui.jsx                — Em (*word* → serif italic), Reveal, MaskLines, frames, Compare, CountUp
+  RoleContext.jsx, CommandBar.jsx, SmoothScroll.jsx
 ```
 
-## Architecture
-
-### Homepage composition
-
-`page.jsx` gates the entire page behind a `ready` boolean set by `LoadingSequence`'s `onDone` callback. `Hero` receives `start={ready}` and uses it to fire its entrance animations. All other sections animate on scroll via `useInView` or `whileInView` independently of `ready`.
-
-Section order: `LoadingSequence → Navbar → Hero → LogoStrip → ProjectARC → ProjectINDHI → TruMac → SystemsBeyond → About → TrustBand → Contact`
-
-`ProjectARC`, `ProjectINDHI`, and `SystemsBeyond` are wrapped in `<Unwrap>` from `ScrollFX.jsx` (scroll-driven fade+lift). `TruMac` is excluded because it owns a 175vh sticky scroll section internally.
-
-### Styling system
-
-Three layers coexist — do not mix accidentally:
-
-1. **CSS custom properties** defined in `globals.css (:root)`: `--bg`, `--bg-2`, `--bg-3`, `--ink`, `--ink-2`, `--ink-3`, `--rule`, `--accent` (`#4F8DF7`), `--live` (`#3FB873`). Use these everywhere; do not hardcode colours.
-2. **Tailwind utilities** for typography classes (`font-mono`, `font-display`, `font-serif`) and responsive helpers (`hide-mobile`, `show-mobile`, `wrap`, `wrap-wide`, `wrap-reading`). Note: `wrap`, `wrap-wide`, `wrap-reading` are defined in `globals.css`, not Tailwind — they set `max-width` and horizontal padding.
-3. **Inline styles** for all component layout (grids, spacing, colours). This is the dominant pattern.
-4. **`<style jsx>`** blocks used only in `Hero.jsx` for complex CSS that requires pseudo-elements and keyframe animations local to that component.
-
-### Font classes
-
-- `className="font-mono"` → DM Mono (loaded)
-- `className="font-serif"` or `className="font-display"` → Playfair Display (loaded via Google Fonts as "Playfair Display")
-- **Important:** `tailwind.config.js` maps `font-display` to `'Fraunces'`, which is NOT loaded. The `.font-display` class in `globals.css` correctly maps to Playfair Display. Always use the CSS class, not the Tailwind utility `font-display`, for Playfair.
-
-### Animation conventions
-
-`lib/motion.js` exports the canonical easing curves and a `reveal()` factory — use these for new scroll-reveal animations instead of inlining values. The case study pages define a local `rev()` factory (same shape) rather than importing from `lib/motion.js` — this is a known inconsistency.
-
-`Reveal.jsx` exports `RiseIn` (whileInView fade+rise) and `WipeImage` (clipPath wipe). Use these in homepage sections.
-
-Smooth scrolling is provided by Lenis in `SmoothScroll.jsx`, which wraps the whole page. Anchor link clicks (`href="#section"`) are intercepted and routed through Lenis with a -80px offset for the fixed navbar.
-
-### Case study pages
-
-Each case study page is entirely self-contained — `BrowserFrame`, `PhoneFrame`, `ScrollFrame`, `Counter`, `Mono`, `H2`, `Body`, and `Em` are defined locally in each file. Do not add shared imports between them without updating all three.
-
-The fixed header in each case study (Back / Title / Next) and mobile back button (`MobileBackButton`) come from `CaseStudyNav.jsx`. Reading progress bar comes from `ReadingProgress.jsx`.
-
-### Logo and image treatment
-
-Logo opacity is controlled via CSS classes, not inline styles:
-- `.logo-img` — employer/freelance logos in LogoStrip (opacity 0.55, hover 1.0)
-- `.trust-logo` — org logos in TrustBand (opacity 0.5, hover 1.0)
-- `.archive-logo` — logos in SystemsBeyond rows (opacity 0.5, hover 0.95)
-
-Screenshots are wrapped in `.mount` (defined in `globals.css`) for the dark-panel framing treatment.
+### How content works
+- Words wrapped in `*asterisks*` in any title render in the italic serif (`Em` in ui.jsx).
+- A case study is a list of chapters; each chapter is a list of blocks. Block types:
+  `text, image, phones, steps, signals, gap, credit, quote, stats, record, logos, compare`.
+- To add a project: add an entry to `content/work.js` and its slug to `DEFAULT_ORDER` and each
+  role's `order` in `lib/roles.js`.
+- Picking a role rewrites the URL to `/for/<role>` so Vercel Web Analytics counts it (Hobby plan has
+  no custom events). Role is remembered in localStorage key `ad-role`.
 
 ### Known issues
 
-- `WireframeBuild.jsx` and `SystemsBackdrop.jsx` exist but are not imported anywhere.
 - `@emailjs/browser` is installed but unused — no contact form has been implemented yet.
-- The `SystemsBeyond` headline reads "Six more systems" but the `SYSTEMS` array contains 7 items.
-- No OG image is configured in `layout.jsx`.
+
+## Indian touch, recruiter pass and share cards (branch `fintech-cases`)
+Rule: quiet everywhere, loud in three places — the railway board (`components/desi/Journey.jsx`, data in `JOURNEY` in `content/site.js`), the cutting chai typing indicator in the opening chat (`components/desi/Chai.jsx`), and "Email OK Please" in Contact (`components/desi/Horn.jsx`). Small touches: "Namaste" greeting, ₹ lakh ↔ thousand toggle on the LAS hero, 404 "wrong local train" (`app/not-found.jsx`). No IST status line (owner said no). Journey starts at Yavatmal, no college/city stop.
+- 30-second strip under the hero: `components/desi/QuickFacts.jsx`.
+- "In plain words" line on the MoneyWare One and LAS heroes (`plain` prop of AskHero) for international recruiters.
+- Share cards (WhatsApp/LinkedIn/Slack): `lib/og.jsx`, rendered by `opengraph-image.jsx` files in `app/`, `app/work/moneyware-one`, `app/work/las`, `app/work/[slug]`. Uses Geist from node_modules.
+- Image placeholders (`ImageSlot` in `components/ui.jsx`). To fill them:
+  - "One screen, rebuilt": set `REBUILT` in `components/Proof.jsx` to the LAS before/after paths.
+  - Reel items with `slot`: add `src`, remove `slot` (`components/Proof.jsx`).
+  - Work list previews and case heroes: in `content/work.js` set `thumb` (and `cover.src`) and delete `slot` / `cover.slot` for gamma, las, arc, trumac, saksham.
+- Hero map: the original ring map (owner rejected the transit line map — keep this one). Hovering a domain shows where that experience comes from (`where` in `NODES`, `lib/roles.js`). 30-second strip is a platform ticket with a cutting-chai stub. Journey keeps the pan-Indian yellow board (with a Hindi line) and shows company logos. The Mumbai diamond board (`components/desi/StationBoard.jsx`) is used only on the 404 page. Owner's rule: Indian touch, subtle, not Mumbai-cliché; Mumbai appears once.
+- Next (owner request): case studies should describe the real challenges he faced (ARC, the fintech revamps), from his actual history; never invented.
+
+## Final pass (Nov 2026)
+- Gamma is now **MoneyWare One** (public name). Route `/work/moneyware-one`; `/work/gamma` redirects (next.config.js). Component file is still `GammaCase.jsx`. Logo: `public/moneyware/logo.png`. Hero camera zooms the live dashboard (`public/gamma/dashboard-after.png`); zoom spots in `SPOTS`.
+- Web screens show in a laptop mockup (`Laptop` in `components/ui.jsx`); phones in `PhoneFrame`.
+- Fintech case pages have a chapter rail on the right (`components/fintech/Rail.jsx`) with "All work" always visible.
+- Glance rules: challenge rows `{ p, f }` (problem → fix), 60-second read one line each, long body text clamps to two lines with "More".
+- Blur client names, IDs, phone numbers and addresses in every new screenshot before adding it.
+
+## Mockups v2 + Hero B (Nov 25)
+- `Laptop` (components/ui.jsx) now measures the screenshot and sets the screen to its own shape, so images fill the glass with no cropping. Tall pages show their top and scroll on hover. Phones have island + side buttons. Never hard-code 16:10 again.
+- Case-study heroes with a cover are two columns on desktop (text left, device right) so the device is above the fold.
+- `/hero-b` = alternative first screen (designer's canvas, `components/desi/HeroCanvas.jsx`). Homepage `/` still uses the ring map. To switch, change `app/page.jsx` to `<HomePage hero="canvas" />`.
+- Chat card in the hero: header, "Tap one" nudge, pulsing first chip. INDHI hero images are used in the homepage reel.
+
+## Hero + ticket (dark sections)
+- Default hero is `desk` (components/desi/HeroDesk.jsx): dark desk with laptop, phone (public/gamma/home-phone.png, original blue), notebook, chai, flip-able EBIXCash badge. Role pick lifts the matching object (fintech=laptop, enterprise=notebook, operations=badge, mobile=phone). Older heroes still reachable via `Opening variant="board|canvas|map"`.
+- Dark is scoped to `.opening.is-night` and `.tkt` (components/desi/QuickFacts.jsx = the platform ticket). Everything else stays light.
+- Credentials marquee uses pre-processed dark logos in public/logos/m/ with per-logo heights in content/site.js (`h`).
+- Work hover preview is a monitor (`.mon-*` in globals.css).
+- "AD-2026" and the barcodes are decorative; the badge face is an emoji.

@@ -1,30 +1,52 @@
 import './globals.css';
+import { GeistSans } from 'geist/font/sans';
+import { GeistMono } from 'geist/font/mono';
+import '@fontsource/instrument-serif/400.css';
+import '@fontsource/instrument-serif/400-italic.css';
+import '@fontsource/noto-sans-devanagari/devanagari-600.css';
+import '@fontsource/noto-sans-devanagari/devanagari-700.css';
+import { Analytics } from '@vercel/analytics/next';
+import CommandBar from '@/components/CommandBar';
+import { Nav, StatusBar } from '@/components/Chrome';
+
+// Fonts are bundled with the site (no Google Fonts request): faster first
+// paint, and nothing to block in strict networks.
 
 export const metadata = {
+  metadataBase: new URL('https://adityadahake.com'),
   title: 'Aditya Dahake — Product Designer',
-  description: 'Product Designer specializing in operational complexity and enterprise systems. Designing financial products at EBIXCash. Field force, fintech, gov-tech, and workflow-heavy platforms.',
-  keywords: ['Product Designer','Systems Thinking','Enterprise UX','Operational Design','Fintech','Aditya Dahake','EBIXCash'],
+  description: 'Product Designer designing systems people depend on: wealth platforms at EBIXCash, field-force operations, embedded credit, smart infrastructure and government platforms.',
+  keywords: ['Product Designer', 'UX Designer', 'UI/UX Designer', 'Enterprise UX', 'Fintech', 'Wealth management', 'Design systems', 'Aditya Dahake', 'EBIXCash', 'Mumbai'],
   authors: [{ name: 'Aditya Dahake' }],
+  // What WhatsApp, LinkedIn, Slack and Teams print under the share card.
+  // Short on purpose: WhatsApp shows about two lines.
   openGraph: {
-    type: 'website', locale: 'en_IN',
-    title: 'Aditya Dahake — Product Designer',
-    description: 'Designing products that work when organizations don\'t. Operational complexity, enterprise systems, financial products.',
+    type: 'website', locale: 'en_IN', url: '/',
+    title: 'Aditya Dahake — Product Designer, fintech & enterprise',
+    description: '3.5+ years designing wealth, custody and lending products at EBIXCash. Based in Mumbai.',
     siteName: 'Aditya Dahake',
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Aditya Dahake — Product Designer, fintech & enterprise',
+    description: '3.5+ years designing wealth, custody and lending products at EBIXCash. Based in Mumbai.',
   },
   robots: { index: true, follow: true },
 };
 
-export const viewport = { themeColor: '#FAF8F4', width: 'device-width', initialScale: 1 };
+export const viewport = { themeColor: '#F2F0EA', width: 'device-width', initialScale: 1 };
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en">
-      <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,500;1,600&family=Inter:wght@400;500;600&family=DM+Mono:wght@400;500&family=Dancing+Script:wght@500;600;700&display=swap" rel="stylesheet" />
-      </head>
-      <body>{children}</body>
+    <html lang="en" className={`${GeistSans.variable} ${GeistMono.variable}`}>
+      <body>
+        <a href="#work" className="skip">Skip to the work</a>
+        <Nav />
+        {children}
+        <StatusBar />
+        <CommandBar />
+        <Analytics />
+      </body>
     </html>
   );
 }
