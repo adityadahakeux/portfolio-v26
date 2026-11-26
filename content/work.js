@@ -363,6 +363,7 @@ export const WORK = [
         label: 'My part',
         blocks: [
           { type: 'site', src: '/saksham/site.jpg', r: 3331 / 1200, url: 'saksham · home', alt: 'The SAKSHAM website: about, registrations, impact, WhatsApp chatbot, success stories and news', caption: 'The SAKSHAM website · registrations, a WhatsApp chatbot, impact and success stories' },
+          { type: 'video', id: 'z1P204ZJZNs', name: 'SAKSHAM', label: 'Watch SAKSHAM in action' },
           { type: 'text', kicker: 'My part', title: 'I designed *the candidate side.*', body: 'The onboarding journey, the job-discovery flows, and the platform screens. The constraint shaped everything: a first-time smartphone user, low literacy, patchy connection, often filling this in on someone else’s phone. Nothing could assume prior knowledge.' },
         ],
       },

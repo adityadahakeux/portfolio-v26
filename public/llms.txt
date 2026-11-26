@@ -1,0 +1,22 @@
+# Aditya Dahake
+
+> Aditya Dahake is a Product Designer based in Mumbai, India, with 3.5+ years of experience designing enterprise SaaS, fintech and field-operations products. He currently designs at EBIXCash. He is open to product design roles.
+
+## Contact
+- Email: adityadahake.ux@gmail.com
+- LinkedIn: https://www.linkedin.com/in/aditya-dahake-888048122/
+- CV: https://adityadahake.com/resume.pdf
+
+## Work
+- [MoneyWare One](https://adityadahake.com/work/moneyware-one): EBIXCash's wealth-management platform for relationship managers: dashboards, fund factsheets and orders, now shipped partly in code.
+- [Loan Against Securities](https://adityadahake.com/work/las): a UI revamp of the Digital LAS borrowing journey, 17 screens from login and pledge to e-mandate and e-sign.
+- [ARC](https://adityadahake.com/work/arc): a workforce operating system for 28,000+ field agents across India and Malaysia, live at BMC Mumbai and KBZ Bank.
+- [INDHI](https://adityadahake.com/work/indhi): a smart-infrastructure operating system running web governance and mobile control.
+- [TruMac](https://adityadahake.com/work/trumac): a B2B procurement app for construction merchants with GST verification and a revolving credit line.
+
+## Key facts
+- Role: Product Designer
+- Experience: 3.5+ years
+- Current employer: EBIXCash Technologies, Mumbai
+- Domains: fintech and wealth, enterprise SaaS, operations and gov-tech, mobile and marketplaces
+- Tools: Figma, Miro, Claude, ChatGPT, Cursor, Jira, Gemini Notebook

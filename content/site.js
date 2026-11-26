@@ -48,7 +48,7 @@ export const TOOLS = [
 export const ARCHIVE = [
   { name: 'Enterprise Legal Case Management', logo: null, tag: 'Legal', domain: 'Legal Tech', year: '2023', insight: 'Domain vocabulary had to be learned before wireframing began. Case-state logic determined the architecture, not UI patterns.', meta: ['Legal operations', 'Web · case management'] },
   { name: 'Insure Efficient', logo: '/logos/insure.png', shot: '/archive/insure.jpg', url: 'insureefficient.com', tag: 'Insurance', domain: 'InsurTech', year: '2022', insight: 'Policy complexity belongs in the underwriting engine, not the user journey. Simplification was an architectural decision.', meta: ['Insurance · B2C + B2B', 'Web + mobile'] },
-  { name: 'Samarth', logo: '/logos/samarth.png', tag: 'Gov-Tech', domain: 'Gov-Tech · National scale', year: '2022', insight: 'A government recruitment and onboarding platform serving users meeting public digital infrastructure for the first time.', meta: ['Government · national', 'Web · public'] },
+  { name: 'Samarth', video: 'h5Xekw8Yl8s', logo: '/logos/samarth.png', tag: 'Gov-Tech', domain: 'Gov-Tech · National scale', year: '2022', insight: 'A government recruitment and onboarding platform serving users meeting public digital infrastructure for the first time.', meta: ['Government · national', 'Web · public'] },
   { name: 'Sikho Kamana', logo: '/logos/sikho.png', shot: '/archive/sikho.jpg', url: 'sikhokamana.com', tag: 'Ed-Tech', domain: 'EdTech', year: '2021', insight: 'Skill platforms lose users after intent, not motivation. The friction lives after the decision, not before it.', meta: ['Education · mobile', 'iOS + Android'] },
 ];
 

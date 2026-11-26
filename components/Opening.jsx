@@ -4,7 +4,8 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { ROLES, NODES } from '@/lib/roles';
 import { WORK } from '@/content/work';
 import { useRole, scrollToId } from '@/components/RoleContext';
-import { MaskLines, EASE } from '@/components/ui';
+import { EASE } from '@/components/ui';
+import HeroHeadline from '@/components/desi/HeroHeadline';
 import { ChaiTyping } from '@/components/desi/Chai';
 import HeroCanvas from '@/components/desi/HeroCanvas';
 import HeroBoard from '@/components/desi/HeroBoard';
@@ -93,13 +94,13 @@ function Typing() {
   return <ChaiTyping />;
 }
 
-function Conversation() {
+function Conversation({ onHover = () => {} }) {
   const { role, setRole } = useRole();
   const [phase, setPhase] = useState('idle'); // idle → typing → done
   useEffect(() => {
     if (!role) { setPhase('idle'); return; }
     setPhase('typing');
-    const t = setTimeout(() => setPhase('done'), 1500); // long enough to see the chai pour
+    const t = setTimeout(() => setPhase('done'), 2700); // long enough to see the kettle pour
     return () => clearTimeout(t);
   }, [role]);
 
@@ -129,7 +130,8 @@ function Conversation() {
             transition={{ duration: 0.6, delay: 1.15, ease: EASE }}
           >
             {ROLES.map((r) => (
-              <button key={r.id} type="button" role="radio" aria-checked="false" className="chip" onClick={() => setRole(r.id)}>
+              <button key={r.id} type="button" role="radio" aria-checked="false" className="chip" onClick={() => { onHover(null); setRole(r.id); }}
+                onMouseEnter={() => onHover(r.id)} onMouseLeave={() => onHover(null)} onFocus={() => onHover(r.id)} onBlur={() => onHover(null)}>
                 {r.chip}
               </button>
             ))}
@@ -167,7 +169,10 @@ function Conversation() {
 export default function Opening({ variant = 'desk' }) {
   const { role } = useRole();
   const [hover, setHover] = useState(null);
+  const [chipHover, setChipHover] = useState(null);
   const hoverNode = NODES.find((n) => n.id === hover);
+  // a chip that unmounts while the pointer is over it never says goodbye
+  useEffect(() => { setChipHover(null); }, [role]);
   return (
     <section className={`opening ${variant === 'desk' ? 'is-night' : ''}`} data-section="Introduction" id="top">
       <div className="opening-grid wrap">
@@ -176,11 +181,13 @@ export default function Opening({ variant = 'desk' }) {
             <Face size={44} />
             <div>
               <b>{PERSON.name}</b>
-              <span className="mono">{PERSON.role} · 3.5+ years · from Yavatmal, designing in Mumbai</span>
+              <span className="mono">{PERSON.role} · designing in Mumbai</span>
             </div>
           </motion.div>
-          <MaskLines as="h1" className="display" lines={['I design the systems', '*people depend on.*']} delay={0.1} />
-          <Conversation />
+          <motion.h1 className="display hl" initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, delay: 0.1, ease: EASE }}>
+            <HeroHeadline hoverId={chipHover} />
+          </motion.h1>
+          <Conversation onHover={setChipHover} />
         </div>
         <motion.div className="opening-map" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 1.2, delay: 0.3 }}>
           {variant === 'desk' ? <HeroDesk /> : variant === 'canvas' ? <HeroCanvas /> : variant === 'board' ? <HeroBoard /> : (<>

@@ -6,6 +6,7 @@ import SmoothScroll from '@/components/SmoothScroll';
 import { WORK, workBySlug } from '@/content/work';
 import { ScrollPhone, JourneyBlock, ScrollBrowser, ShotsBlock } from '@/components/AppJourney';
 import Hard from '@/components/fintech/Hard';
+import ProofVideo from '@/components/ProofVideo';
 import { Laptop, ImageSlot, Em, Reveal, MaskLines, BrowserFrame, PhoneFrame, Compare, CountUp, EASE } from '@/components/ui';
 
 // THE CASE STUDY TEMPLATE — one layout for every project.
@@ -189,6 +190,7 @@ function LogosBlock({ b }) {
 const BLOCKS = {
   text: TextBlock, image: ImageBlock, phones: PhonesBlock, steps: StepsBlock, signals: SignalsBlock,
   gap: GapBlock, credit: CreditBlock, quote: QuoteBlock, stats: StatsBlock, record: RecordBlock,
+  video: ({ b }) => <Reveal className="cs-video"><ProofVideo id={b.id} name={b.name} label={b.label} /></Reveal>,
   logos: LogosBlock, journey: JourneyBlock, site: ScrollBrowser, shots: ShotsBlock, hard: ({ b }) => <Hard items={b.items} />, compare: ({ b }) => <Reveal><Compare before={b.before} after={b.after} caption={b.caption} /></Reveal>,
 };
 

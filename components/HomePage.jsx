@@ -6,6 +6,9 @@ import WorkIndex from '@/components/WorkIndex';
 import Proof from '@/components/Proof';
 import Journey from '@/components/desi/Journey';
 import QuickFacts from '@/components/desi/QuickFacts';
+import Faq from '@/components/desi/Faq';
+import JsonLd from '@/components/JsonLd';
+import { personLd, siteLd, faqLd } from '@/lib/seo';
 import { Credentials, Method, Archive, Engagements, Closing } from '@/components/Sections';
 
 // The homepage. Shared by `/` and every application link (`/for/<role>`).
@@ -17,6 +20,7 @@ export default function HomePage({ initialRole = null, hero = 'desk' }) {
     <RoleProvider initialRole={initialRole}>
       <SmoothScroll>
         <main>
+          <JsonLd data={[personLd, siteLd, faqLd]} />
           <Opening variant={hero} />
           <QuickFacts />
           <Credentials />
@@ -26,6 +30,7 @@ export default function HomePage({ initialRole = null, hero = 'desk' }) {
           <Method />
           <Archive />
           <Engagements />
+          <Faq />
           <Closing />
         </main>
       </SmoothScroll>

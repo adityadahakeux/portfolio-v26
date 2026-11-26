@@ -3,7 +3,8 @@ import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { useInView } from 'framer-motion';
 import { JOURNEY, PERSON } from '@/content/site';
-import { Reveal, MaskLines, useReducedMotion } from '@/components/ui';
+import { Reveal, useReducedMotion } from '@/components/ui';
+import JourneyTicket from '@/components/desi/JourneyTicket';
 
 // THE JOURNEY — a departures board, the way every Indian station shows it.
 // Black-on-yellow name board for where Aditya is now, then a flip board of
@@ -46,11 +47,9 @@ export default function Journey() {
   return (
     <section className="journey" id="journey" data-section="Journey">
       <div className="wrap">
+        <Reveal as="p" className="mono eyebrow jt-eyebrow">Journey · {JOURNEY.length} stations so far</Reveal>
         <div className="journey-head">
-          <div>
-            <Reveal as="p" className="mono eyebrow">Journey · {JOURNEY.length} stations so far</Reveal>
-            <MaskLines className="h2" lines={['From Yavatmal', '*to Mumbai fintech.*']} />
-          </div>
+          <Reveal className="jt-wrap"><JourneyTicket /></Reveal>
           {now && (
             <Reveal className="stn" delay={0.1}>
               <span className="stn-top mono">Now at · Mumbai</span>

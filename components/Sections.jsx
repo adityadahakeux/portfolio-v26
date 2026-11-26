@@ -1,6 +1,7 @@
 'use client';
 import { useRef, useState } from 'react';
 import { motion, AnimatePresence, useScroll, useTransform } from 'framer-motion';
+import ProofVideo from '@/components/ProofVideo';
 import { COMPANIES, METHOD, TOOLS, ARCHIVE, ENGAGEMENTS, PERSON } from '@/content/site';
 import { Reveal, MaskLines, EASE, BrowserFrame, PhoneFrame, useMumbaiTime } from '@/components/ui';
 import HornOK from '@/components/desi/Horn';
@@ -126,6 +127,7 @@ export function Archive() {
                     <motion.div className="arch-body" initial={{ height: 0, opacity: 0 }} animate={{ height: 'auto', opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={{ duration: 0.45, ease: EASE }}>
                       {a.shot && <ArchShot a={a} />}
                       <p>{a.insight}</p>
+                      {a.video && <div className="arch-video"><ProofVideo id={a.video} name={a.name} label={`Watch ${a.name} in action`} /></div>}
                       <div className="tags">{a.meta.map((m) => <span key={m} className="tag mono">{m}</span>)}</div>
                     </motion.div>
                   )}

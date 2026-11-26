@@ -135,3 +135,16 @@ Rule: quiet everywhere, loud in three places — the railway board (`components/
 - Credentials marquee uses pre-processed dark logos in public/logos/m/ with per-logo heights in content/site.js (`h`).
 - Work hover preview is a monitor (`.mon-*` in globals.css).
 - "AD-2026" and the barcodes are decorative; the badge face is an emoji.
+
+## Journey ticket (Yavatmal → Mumbai)
+`components/desi/JourneyTicket.jsx` is the Journey section heading itself (h2 "From the Cotton City / to Mumbai fintech."), set as a compact railway ticket on the LEFT of `.journey-head`, beside the yellow EBIXCASH board (untouched). shaded SVG cotton boll (Yavatmal) and cartoon vada pav (Mumbai; Gateway of India rejected, read as a dargah) joined by one continuous track with a small muted steam train (owner: keep the train modest, smaller than the icons), "Boarded" stamp, dashed perforations with half-circle ticket cut-outs at the edges, footer row with "Fare · Paid in learning" as a highlighted pill. Styles: `.jt*` at the end of globals.css. Facts only. Pending: Samarth/Saksham YouTube proof-of-work links (titles not yet fetched).
+
+## Proof-of-work videos
+`components/ProofVideo.jsx`: pill chip, hover/focus shows the YouTube thumbnail (i.ytimg.com/vi/<id>/hqdefault.jpg), click plays in a lightbox (youtube-nocookie embed) with "Open on YouTube". Used in the SAKSHAM case ("My part" chapter, block `{type:'video'}` in content/work.js, id z1P204ZJZNs) and the Samarth archive row (`video` field in ARCHIVE, id h5Xekw8Yl8s). Owner gave two links without saying which is which; mapping assumed in the order he named them (Samarth first, SAKSHAM second). Swap the two ids if wrong.
+
+## Hero (merged 2026-11-26, approved as a prototype first)
+- Headline is a fill-in blank: `components/desi/HeroHeadline.jsx`. Words come from the site's own copy (people, relationship managers, HNI clients, banks, investors, borrowers, field agents, field teams, merchants, job seekers), each with its own colour. Idle: one pass through the list, then rests on "people". Hover a chip = preview, pick = locked. Full sentence is in the markup (`.sr-only`) for SEO/AEO.
+- Desk: `components/desi/HeroDesk.jsx` (markup) + `components/desi/deskEngine.js` (drag, tap-to-flip screens, per-role layouts, showreel for "Just looking", scroll drift). Screens are in `public/hero/`. Per-role screens and notebook lines are in deskEngine.js (LAYOUT, POOLS, NOTES, REEL); every screen is real work, keep it true.
+- Header line is "Product Designer · designing in Mumbai" (no years). "3.5+ years" stays only on the back of the ID badge.
+- Chat pill and chip hover use dark text on orange (white failed contrast). Chai is now a kettle pour (2.7 s).
+- Images must not be draggable inside the desk or the browser cancels our drag (handled by a dragstart guard).
