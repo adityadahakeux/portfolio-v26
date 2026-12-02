@@ -119,9 +119,9 @@ export function Compare({ before, after, caption, ratio }) {
   return (
     <figure className="compare">
       <div className="compare-frame" ref={frame} onMouseDown={start} onTouchStart={start} style={ratio ? { aspectRatio: ratio } : undefined}>
-        <img src={after} alt="The screen after the redesign" draggable="false" />
+        <img src={after} alt="The screen after the redesign" draggable="false" loading="lazy" decoding="async" />
         <div className="compare-before" style={{ clipPath: `inset(0 ${100 - pos}% 0 0)` }}>
-          <img src={before} alt="The screen before the redesign" draggable="false" />
+          <img src={before} alt="The screen before the redesign" draggable="false" loading="lazy" decoding="async" />
         </div>
         <span className="compare-tag mono is-before">Before</span>
         <span className="compare-tag mono is-after">After</span>
@@ -221,7 +221,7 @@ export function Laptop({ src, alt, className = '', scrollOnHover = false }) {
       <div className="laptop-lid">
         <i className="laptop-cam" aria-hidden />
         <div className={`laptop-screen ${tall ? 'is-tall' : ''}`} style={{ aspectRatio: String(fit.ratio), '--dy': `-${fit.dy}%` }}>
-          <img ref={img} src={src} alt={alt} onLoad={measure} />
+          <img ref={img} src={src} alt={alt} onLoad={measure} loading="lazy" decoding="async" />
           <i className="laptop-glare" aria-hidden />
         </div>
       </div>

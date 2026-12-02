@@ -66,18 +66,13 @@ export const WORK = [
       outcome: 'Live at BMC Mumbai and KBZ Bank. Efficiency up 35%.',
       idea: 'Verify at the source: four signals per record.',
     },
+    // Five chapters, about two minutes: problem → loop → product → decisions → interview stories.
     chapters: [
       {
         label: 'The problem',
         blocks: [
-          { type: 'text', kicker: 'The problem · signal integrity', title: 'The more the system demanded proof of work, *the less reliable that proof became.*', body: "ARC existed to give organisations visibility into field teams. But real-time reporting competed with the work itself. Under pressure, agents batch-updated from memory at day's end. What looked like operational truth was partly reconstruction." },
+          { type: 'text', kicker: 'The problem · signal integrity', title: 'The more the system demanded proof of work, *the less reliable that proof became.*', body: "Real-time reporting competed with the work itself. Under pressure, agents batch-updated from memory at day's end, so what looked like operational truth was partly reconstruction." },
           { type: 'gap' },
-        ],
-      },
-      {
-        label: 'What made it hard',
-        blocks: [
-          { type: 'text', kicker: 'What made it hard', title: 'One product, *many kinds of field force.*' },
           { type: 'hard', items: [
             { p: 'One person, many agent IDs', f: 'Face match at onboarding and on every visit' },
             { p: 'Any company with a field force', f: 'Configured per organisation' },
@@ -90,35 +85,28 @@ export const WORK = [
         label: 'The loop',
         blocks: [
           { type: 'steps', kicker: 'The operating system · one governed loop', title: 'Seven stages. *One loop.*', items: [
-            { k: 'Configure', v: 'Company, hierarchy and product master configured before anyone logs a visit.' },
-            { k: 'Train', v: 'Induction tracked location-wise. Effectiveness measured, never assumed.' },
-            { k: 'Target', v: 'Balanced scorecards weight KPIs across four categories, to exactly 100%.' },
-            { k: 'Execute', v: 'Visits, calls and proof logged from the field, geo-stamped at the source.' },
-            { k: 'Verify', v: 'Face match, location match, timestamp, human context. Trust as a pipeline.' },
-            { k: 'Govern', v: 'Anomalies detected at system level: the Potential Misuse Index.' },
-            { k: 'Pay', v: 'Performance flows into payout through approval workflows. The loop closes.' },
+            { k: 'Configure', v: 'Company, hierarchy and products set up before anyone logs a visit.' },
+            { k: 'Train', v: 'Induction tracked by location. Effectiveness measured.' },
+            { k: 'Target', v: 'Scorecards weight KPIs across four categories, to exactly 100%.' },
+            { k: 'Execute', v: 'Visits, calls and proof logged in the field, geo-stamped.' },
+            { k: 'Verify', v: 'Face, location, timestamp and a human comment on every record.' },
+            { k: 'Govern', v: 'Anomalies caught at system level: the Potential Misuse Index.' },
+            { k: 'Pay', v: 'Performance flows into payout through approvals.' },
           ] },
+          { type: 'signals', items: ['Face match', 'Location match', 'Timestamp', 'Human context'] },
         ],
       },
       {
-        label: 'Onboard & train',
+        label: 'In the product',
         blocks: [
-          { type: 'text', kicker: '01–02 · Onboard & train', title: 'Getting to the field is itself *a governed process.*', body: 'No agent reaches a customer until the organisation, product master, training programmes and performance frameworks exist. ARC sequences each step, and verifies it, before fieldwork begins.' },
-          { type: 'image', src: '/arc/onboarding.png', alt: 'ARC admin onboarding, a seven-stage governed setup', frame: 'browser', url: 'arc.sapio.systems/onboarding', caption: 'Admin onboarding · 7-stage governed setup sequence' },
-        ],
-      },
-      {
-        label: 'Target',
-        blocks: [
-          { type: 'text', kicker: '03 · Target', title: 'Performance designed, *not assumed.*', body: 'Balanced scorecards weight KPIs across four categories. The weights must add to exactly 100%: performance becomes a designed contract, assigned and approved per agent.' },
-          { type: 'image', src: '/arc/scorecard.png', alt: 'ARC balanced scorecard templates', frame: 'browser', url: 'arc.sapio.systems/scorecards', caption: 'Balanced scorecard · 4 KPI categories weighted to 100%' },
-          { type: 'image', src: '/arc/target-approval.png', alt: 'ARC per-agent target approval and progress', frame: 'browser', url: 'arc.sapio.systems/targets', caption: 'Target approval · per-agent progress and pending review' },
-        ],
-      },
-      {
-        label: 'Execute',
-        blocks: [
-          { type: 'text', kicker: '04 · Execute', title: 'Where the system *meets reality.*', body: 'Agents log visits and calls, update target progress and upload proof, geo-stamped at the source. The field app serves their workflow instead of competing with it: data collected at the right moment, not the worst one.' },
+          { type: 'text', kicker: 'In the product · web console + field app', title: 'The loop, *screen by screen.*' },
+          { type: 'shots', product: 'ARC', items: [
+            { tab: 'Onboard', who: 'Admin · 7-stage setup', src: '/arc/onboarding.png', url: 'arc · onboarding', text: 'No agent reaches a customer until the organisation, products, training and targets exist.' },
+            { tab: 'Target', who: 'Admin · balanced scorecard', src: '/arc/scorecard.png', url: 'arc · scorecards', text: 'Four KPI categories, weighted to exactly 100%.' },
+            { tab: 'Approve', who: 'Manager · per-agent targets', src: '/arc/target-approval.png', url: 'arc · targets', text: 'Targets approved per agent, with progress and pending review.' },
+            { tab: 'Govern', who: 'Leadership · command center', src: '/arc/command-center.png', url: 'arc · command center', text: 'Distribution map, regional KPIs and live alerts on one screen.' },
+            { tab: 'Pay', who: 'Finance · payout setup', src: '/arc/payout.png', url: 'arc · payout', text: 'Payout templates by channel, function, role and hierarchy.' },
+          ] },
           { type: 'phones', items: [
             { src: '/arc/field-home.png', caption: 'Agent home · KPIs & assistant' },
             { src: '/arc/field-target.png', caption: 'Target update · geo-verified proof' },
@@ -127,42 +115,15 @@ export const WORK = [
         ],
       },
       {
-        label: 'Verify',
-        blocks: [
-          { type: 'text', kicker: '05 · Verify', title: 'Trust in a distributed workforce is *a design problem.*', body: 'Every field record carries four independent signals: face, location, timestamp and a human comment. Verification that respects operational reality, where "customer was not available" is as valid a record as a completed visit.' },
-          { type: 'signals', items: ['Face match', 'Location match', 'Timestamp', 'Human context'] },
-        ],
-      },
-      {
-        label: 'Govern',
-        blocks: [
-          { type: 'text', kicker: '06 · Govern', title: 'A distributed workforce made into *a single decision surface.*', body: 'Live workforce distribution across India, regional headcount, attendance and productivity scoring, expense breakdowns, and an alert stream surfacing anomalies the moment they happen. Instead of demanding more proof from agents, ARC watches for anomalies at the system level: detection over demand.' },
-          { type: 'image', src: '/arc/command-center.png', alt: 'ARC command center, the full decision surface', frame: 'browser', url: 'arc.sapio.systems/command-center', caption: 'Command center · distribution map, regional KPIs, live alerts' },
-        ],
-      },
-      {
-        label: 'Pay',
-        blocks: [
-          { type: 'text', kicker: '07 · Pay', title: 'Performance connects to money *through design.*', body: 'Payout templates by channel, function, role and hierarchy close the loop from field execution to compensation, with approval workflows between governed performance and released payment.' },
-          { type: 'image', src: '/arc/payout.png', alt: 'ARC payout configuration', frame: 'browser', url: 'arc.sapio.systems/payout', caption: 'Payout configuration · channel · function · role · hierarchy' },
-        ],
-      },
-      {
         label: 'Key decisions',
         blocks: [
-          { type: 'text', kicker: 'Key decisions · and what each one cost', title: 'Four calls that *shaped the product.*' },
+          { type: 'text', kicker: 'Key decisions · tap one to see it on the screen', title: 'Accountability by *decoupling reporting from completion.*' },
           { type: 'decisions', items: [
-            { d: 'Capture proof at the moment of work, not at the end of the day.', why: 'Agents batch-updated from memory after their shift, so the data was partly reconstruction.', cost: 'The field app has to be quick enough to use mid-visit. Every extra tap competes with the job itself.', principle: 'Match between system and the real world' },
-            { d: 'Four independent signals on every record: face, location, timestamp and a human comment.', why: 'One person could hold several agent IDs. No single signal was enough to trust a record.', cost: 'More data per record. In return, “customer was not available” counts as a valid, verified visit instead of a failure to hide.', principle: 'Error prevention' },
-            { d: 'Watch for anomalies at system level instead of demanding more proof from agents.', why: 'Asking the field for more proof made the proof less reliable.', cost: 'Governance moves to the admin side: the Potential Misuse Index and live alerts carry the load the field app no longer does.' },
-            { d: 'One loop, configured per organisation, with each vertical as settings inside it.', why: 'Banks, municipal bodies and any company with a field force had to run on the same product.', cost: 'A governed seven-stage setup before the first visit is logged. Slower to start, but no new product per client.' },
+            { d: 'Capture proof at the moment of work, not at the end of the day.', why: 'Agents batch-updated from memory after their shift, so the data was partly reconstruction.', cost: 'The field app has to be quick enough to use mid-visit. Every extra tap competes with the job itself.', principle: 'Match between system and the real world', shot: { src: '/arc/field-target.png', kind: 'phone', x: 19, y: 54 } },
+            { d: 'Four independent signals on every record.', why: 'One person could hold several agent IDs. No single signal was enough to trust a record.', cost: 'More data per record. In return, “customer was not available” counts as a valid, verified visit instead of a failure to hide.', principle: 'Error prevention', shot: { src: '/arc/field-target.png', kind: 'phone', x: 22, y: 77 } },
+            { d: 'Watch for anomalies at system level, not demand more proof.', why: 'Asking the field for more proof made the proof less reliable.', cost: 'Governance moves to the admin side: the Potential Misuse Index and live alerts carry the load the field app no longer does.', shot: { src: '/arc/command-center.png', kind: 'browser', x: 70, y: 38 } },
+            { d: 'One loop, configured per organisation.', why: 'Banks, municipal bodies and any company with a field force had to run on the same product.', cost: 'A governed seven-stage setup before the first visit is logged. Slower to start, but no new product per client.', shot: { src: '/arc/onboarding.png', kind: 'browser', x: 24, y: 19 } },
           ] },
-        ],
-      },
-      {
-        label: 'Judgment',
-        blocks: [
-          { type: 'quote', text: 'Accountability was preserved by decoupling reporting from completion, not by demanding more from the field.', note: 'Data collected at the right moment, not the worst one. The system absorbs the burden of proof so the field can absorb the work.' },
         ],
       },
       {
@@ -176,6 +137,12 @@ export const WORK = [
           ] },
         ],
       },
+    ],
+    truth: [
+      { v: '28,000+', l: 'field agents on one platform' },
+      { v: 'Live', l: 'at BMC Mumbai and KBZ Bank Malaysia' },
+      { v: '35%', l: 'efficiency improvement' },
+      { v: '3', l: 'surfaces: Android, iOS and the web console' },
     ],
     outcome: { title: 'From tracking the workforce to *understanding it.*', body: 'ARC shipped across web and mobile as a complete workforce operating system, adopted across financial organisations and municipal operations, including BMC Mumbai and KBZ Bank Malaysia.' },
   },
@@ -264,12 +231,12 @@ export const WORK = [
       {
         label: 'Key decisions',
         blocks: [
-          { type: 'text', kicker: 'Key decisions · and what each one cost', title: 'Four calls that *shaped the product.*' },
+          { type: 'text', kicker: 'Key decisions · tap one to see it on the screen', title: 'Four calls that *shaped the product.*' },
           { type: 'decisions', items: [
-            { d: 'Model spaces, not devices: organisation, property, space, device, scene.', why: 'People think in rooms and intentions, not protocols and pairing.', cost: 'Every device has to be placed in a space before it is useful. More set-up for the admin, less thinking for the occupant.', principle: 'Match between system and the real world' },
-            { d: 'One data model with two altitudes: the web admin governs, the mobile occupant controls.', why: 'The person running a building and the person living in a room need different products.', cost: 'Two surfaces that must stay in step on the same model, across 300+ screens.', principle: 'Consistency and standards' },
-            { d: 'Make automation the centrepiece: IF a condition, THEN a scene or device.', why: 'A platform that only toggles gadgets is a remote control, not infrastructure.', cost: 'A rule builder is harder to learn than a switch, so it lives with the admin, while the occupant gets one-screen control.' },
-            { d: 'Show energy in kWh on every group card and device, on web and mobile.', why: 'Consumption buried in a report is consumption nobody acts on.', cost: 'More numbers on everyday screens, kept small so control still comes first.', principle: 'Visibility of system status' },
+            { d: 'Model spaces, not devices: organisation, property, space, device, scene.', why: 'People think in rooms and intentions, not protocols and pairing.', cost: 'Every device has to be placed in a space before it is useful. More set-up for the admin, less thinking for the occupant.', principle: 'Match between system and the real world', shot: { src: '/indhi/mobile-group.png', kind: 'phone', x: 25, y: 56 } },
+            { d: 'One data model with two altitudes: the web admin governs, the mobile occupant controls.', why: 'The person running a building and the person living in a room need different products.', cost: 'Two surfaces that must stay in step on the same model, across 300+ screens.', principle: 'Consistency and standards', shot: { src: '/indhi/dashboard.png', kind: 'browser', x: 7, y: 62 } },
+            { d: 'Make automation the centrepiece: IF a condition, THEN a scene or device.', why: 'A platform that only toggles gadgets is a remote control, not infrastructure.', cost: 'A rule builder is harder to learn than a switch, so it lives with the admin, while the occupant gets one-screen control.', shot: { src: '/indhi/automation.png', kind: 'browser', x: 27, y: 36 } },
+            { d: 'Show energy in kWh on every group card and device, on web and mobile.', why: 'Consumption buried in a report is consumption nobody acts on.', cost: 'More numbers on everyday screens, kept small so control still comes first.', principle: 'Visibility of system status', shot: { src: '/indhi/dashboard.png', kind: 'browser', x: 30, y: 48 } },
           ] },
         ],
       },
@@ -290,6 +257,11 @@ export const WORK = [
           ] },
         ],
       },
+    ],
+    truth: [
+      { v: '300+', l: 'screens designed' },
+      { v: '3', l: 'platforms: web, Android and iOS' },
+      { v: '1', l: 'data model under every screen' },
     ],
     outcome: { title: 'From devices to *infrastructure.*', body: 'INDHI shipped across web, Android and iOS as one ecosystem: monitoring, control, automation, energy, administration and monetisation. An operating system for the built environment.' },
   },
@@ -396,12 +368,12 @@ export const WORK = [
       {
         label: 'Key decisions',
         blocks: [
-          { type: 'text', kicker: 'Key decisions · and what each one cost', title: 'Four calls that *shaped the product.*' },
+          { type: 'text', kicker: 'Key decisions · tap one to see it on the screen', title: 'Four calls that *shaped the product.*' },
           { type: 'decisions', items: [
-            { d: 'A familiar consumer storefront on top.', why: 'Adoption in an offline trade depends on the app feeling like something merchants already understand.', cost: 'The disguise has to drop at the cart, where procurement accounting (GST split, HSN codes, net price) takes over.', principle: 'Match between system and the real world' },
-            { d: 'Verification is the front door: GST document and a photo of the shop.', why: 'With no credit bureau, the product had to prove a real, registered, physical business before extending credit.', cost: 'More effort at sign-up, accepted because credit does not exist without it.', principle: 'Error prevention' },
-            { d: 'Show the credit line before the order, not after it.', why: 'For these merchants the credit limit is the relationship; they plan purchases around it.', cost: 'A busier checkout: an allocation step decides how much of each order goes on credit.', principle: 'Visibility of system status' },
-            { d: 'Referrals pay in credits, not cash.', why: 'Every new merchant should enter the same verification-and-credit loop that keeps existing ones.', cost: 'A less flashy reward than cash, in exchange for growth that strengthens the core product.' },
+            { d: 'A familiar consumer storefront on top.', why: 'Adoption in an offline trade depends on the app feeling like something merchants already understand.', cost: 'The disguise has to drop at the cart, where procurement accounting (GST split, HSN codes, net price) takes over.', principle: 'Match between system and the real world', shot: { src: '/trumac/app/home.jpg', kind: 'phone', x: 50, y: 14 } },
+            { d: 'Verification is the front door: GST document and a photo of the shop.', why: 'With no credit bureau, the product had to prove a real, registered, physical business before extending credit.', cost: 'More effort at sign-up, accepted because credit does not exist without it.', principle: 'Error prevention', shot: { src: '/trumac/documents.png', kind: 'phone', x: 22, y: 35 } },
+            { d: 'Show the credit line before the order, not after it.', why: 'For these merchants the credit limit is the relationship; they plan purchases around it.', cost: 'A busier checkout: an allocation step decides how much of each order goes on credit.', principle: 'Visibility of system status', shot: { src: '/trumac/credit-payment.png', kind: 'phone', x: 50, y: 28 } },
+            { d: 'Referrals pay in credits, not cash.', why: 'Every new merchant should enter the same verification-and-credit loop that keeps existing ones.', cost: 'A less flashy reward than cash, in exchange for growth that strengthens the core product.', shot: { src: '/trumac/referral.png', kind: 'phone', x: 50, y: 54 } },
           ] },
         ],
       },
@@ -422,6 +394,11 @@ export const WORK = [
           ] },
         ],
       },
+    ],
+    truth: [
+      { v: '2', l: 'platforms shipped: iOS and Android' },
+      { v: '9', l: 'screens from shelf to payment plan' },
+      { v: '100', l: 'credits per referral, paid into the credit loop' },
     ],
     outcome: { title: 'From a storefront to *a credit relationship.*', body: 'TruMac shipped as a mobile-native procurement platform: discovery, GST and shop verification, embedded credit, repayment, and a credit-based referral economy, bringing trust-based purchasing to an offline construction-materials industry.' },
   },

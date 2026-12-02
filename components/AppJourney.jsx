@@ -2,6 +2,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { motion, AnimatePresence, useScroll, useTransform, useInView } from 'framer-motion';
 import { EASE, useReducedMotion, Laptop } from '@/components/ui';
+import { Glossed } from '@/components/Term';
 
 // The phone screen is 9 : 19.2. A screenshot taller than that scrolls
 // inside the frame; `r` is the screenshot's height ÷ width.
@@ -53,7 +54,7 @@ export function JourneyBlock({ b }) {
               <span className="aj-no mono">{String(i + 1).padStart(2, '0')}</span>
               <span className="aj-copy">
                 <b>{x.title}</b>
-                <span className="aj-text">{x.text}</span>
+                <span className="aj-text"><Glossed text={x.text} /></span>
               </span>
               {i === k && auto && !still && <motion.i className="aj-timer" key={k} initial={{ scaleX: 0 }} animate={{ scaleX: 1 }} transition={{ duration: 5.2, ease: 'linear' }} />}
             </button>
@@ -121,7 +122,7 @@ export function ShotsBlock({ b }) {
             <Laptop src={s.src} alt={`${b.product} · ${s.tab}`} scrollOnHover />
           </motion.div>
         </AnimatePresence>
-        <p className="lx-ship-text"><span className="mono">{s.who}</span>{s.text}</p>
+        <p className="lx-ship-text"><span className="mono">{s.who}</span><Glossed text={s.text} /></p>
       </div>
     </div>
   );

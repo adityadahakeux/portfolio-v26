@@ -184,9 +184,10 @@ export default function Opening({ variant = 'desk' }) {
               <span className="mono">{PERSON.role} · designing in Mumbai</span>
             </div>
           </motion.div>
-          <motion.h1 className="display hl" initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, delay: 0.1, ease: EASE }}>
+          {/* CSS rise (same look as before) so the headline paints before JavaScript loads: faster first view on phones */}
+          <h1 className="display hl hl-rise">
             <HeroHeadline hoverId={chipHover} />
-          </motion.h1>
+          </h1>
           <Conversation onHover={setChipHover} />
         </div>
         <motion.div className="opening-map" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 1.2, delay: 0.3 }}>

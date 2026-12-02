@@ -2,7 +2,8 @@
 import { useRef, useState } from 'react';
 import { motion, AnimatePresence, useScroll, useTransform } from 'framer-motion';
 import ProofVideo from '@/components/ProofVideo';
-import { COMPANIES, METHOD, TOOLS, ARCHIVE, ENGAGEMENTS, PERSON } from '@/content/site';
+import { COMPANIES, METHOD, ARCHIVE, ENGAGEMENTS, PERSON } from '@/content/site';
+import ToolBox from '@/components/ToolBox';
 import { Reveal, MaskLines, EASE, BrowserFrame, PhoneFrame, useMumbaiTime } from '@/components/ui';
 import HornOK from '@/components/desi/Horn';
 
@@ -34,17 +35,9 @@ export function Method() {
       <div className="wrap method-grid">
         <div className="method-side">
           <Reveal as="p" className="mono eyebrow">Method · as the only designer</Reveal>
-          <MaskLines className="h2" lines={['No research team. No design team.', '*A method that holds up anyway.*']} />
+          <MaskLines className="h2 method-h" lines={['No research team. No design team.', '*A method that holds up anyway.*']} />
           <Reveal as="p" className="lede method-lede" delay={0.05}>Most of the products on this site were designed without a design team around me. This is how I keep the work honest without a design review built in.</Reveal>
-          <Reveal className="tools" delay={0.1}>
-            <p className="mono">Tools I work in, day to day</p>
-            <ul className="tool-row">{TOOLS.map((t, i) => (
-              <li key={t.name} className="tool-chip" style={{ '--i': i }}>
-                <span className="tool-mark"><img src={t.logo} alt="" /></span>
-                <span className="tool-name">{t.name}</span>
-              </li>
-            ))}</ul>
-          </Reveal>
+          <Reveal className="tools" delay={0.1}><ToolBox /></Reveal>
         </div>
         <ol className="stages" ref={ref}>
           <span className="stages-line" aria-hidden><motion.i style={{ scaleY: fill }} /></span>

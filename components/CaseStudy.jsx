@@ -7,7 +7,8 @@ import { WORK, workBySlug } from '@/content/work';
 import { DEFAULT_ORDER, MORE_WORK } from '@/lib/roles';
 import { ScrollPhone, JourneyBlock, ScrollBrowser, ShotsBlock } from '@/components/AppJourney';
 import Hard from '@/components/fintech/Hard';
-import { Decisions, InterviewStories } from '@/components/Decisions';
+import { Decisions, InterviewStories, TrueToday } from '@/components/Decisions';
+import { Glossed } from '@/components/Term';
 import ProofVideo from '@/components/ProofVideo';
 import { Laptop, ImageSlot, Em, Reveal, MaskLines, BrowserFrame, PhoneFrame, Compare, CountUp, EASE } from '@/components/ui';
 
@@ -27,7 +28,7 @@ function TextBlock({ b }) {
       {b.title && <MaskLines className="h3" lines={[b.title]} />}
       {b.body && (
         <Reveal delay={0.08}>
-          <p className={`cs-body ${long && !open ? 'is-clamped' : ''}`}>{b.body}</p>
+          <p className={`cs-body ${long && !open ? 'is-clamped' : ''}`}><Glossed text={b.body} /></p>
           {long && <button type="button" className="btn-text mono cs-more" onClick={() => setOpen(!open)} aria-expanded={open}>{open ? 'Less' : 'More'}</button>}
         </Reveal>
       )}
@@ -72,7 +73,7 @@ function StepsBlock({ b }) {
           <Reveal as="li" key={s.k} delay={i * 0.06}>
             <span className="mono step-no">{String(i + 1).padStart(2, '0')}</span>
             <b>{s.k}</b>
-            <span>{s.v}</span>
+            <span><Glossed text={s.v} /></span>
           </Reveal>
         ))}
       </ol>
@@ -193,7 +194,7 @@ const BLOCKS = {
   text: TextBlock, image: ImageBlock, phones: PhonesBlock, steps: StepsBlock, signals: SignalsBlock,
   gap: GapBlock, credit: CreditBlock, quote: QuoteBlock, stats: StatsBlock, record: RecordBlock,
   video: ({ b }) => <Reveal className="cs-video"><ProofVideo id={b.id} name={b.name} label={b.label} /></Reveal>,
-  logos: LogosBlock, journey: JourneyBlock, site: ScrollBrowser, shots: ShotsBlock, hard: ({ b }) => <Hard items={b.items} />, decisions: ({ b }) => <Decisions items={b.items} />, ask: ({ b }) => <InterviewStories items={b.items} />, compare: ({ b }) => <Reveal><Compare before={b.before} after={b.after} caption={b.caption} /></Reveal>,
+  logos: LogosBlock, journey: JourneyBlock, site: ScrollBrowser, shots: ShotsBlock, hard: ({ b }) => <Hard items={b.items} />, decisions: ({ b }) => <Decisions items={b.items} />, ask: ({ b }) => <InterviewStories items={b.items} />, truth: ({ b }) => <TrueToday items={b.items} note={b.note} />, compare: ({ b }) => <Reveal><Compare before={b.before} after={b.after} caption={b.caption} /></Reveal>,
 };
 
 /* ─────────── page ─────────── */
@@ -323,6 +324,7 @@ export default function CaseStudy({ slug }) {
               <p className="mono eyebrow">Outcome</p>
               <MaskLines className="h2" lines={[w.outcome.title]} />
               <Reveal as="p" className="lede" delay={0.1}>{w.outcome.body}</Reveal>
+              {w.truth && <div className="cs-truth"><TrueToday items={w.truth} /></div>}
             </div>
           </section>
         )}

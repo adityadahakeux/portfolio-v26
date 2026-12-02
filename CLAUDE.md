@@ -156,3 +156,12 @@ Rule: quiet everywhere, loud in three places — the railway board (`components/
 - Method (content/site.js `METHOD`) is written as "the only designer": six stages, each backed by a case study.
 - Every main case study has "Key decisions" (decision, why, trade-off, principle) and "Interview stories" (question → the part that answers it). Shared components in components/Decisions.jsx; block types `decisions` and `ask` in work.js; MoneyWare One and LAS use them as chapters 07–08 and 08–09. Trade-off lines must stay true; the owner checks them.
 - Logos and all other homepage sections untouched in this pass.
+
+## Visual pass (Dec 2026, second round)
+- ARC is five chapters (~2 min): The problem → The loop → In the product (tabs + phones) → Key decisions → Interview stories.
+- "Key decisions" are pinned on real screens (components/Decisions.jsx `Decisions`): each item has `shot: { src, kind: 'browser'|'phone', x, y }` (pin in % of the image) or `shot: { note: [...] }` when no screen fits. Only existing screenshots are used.
+- "What's true today" (`TrueToday`): big-type outcomes from facts already on the site; `truth` on a work.js entry, a chapter on MoneyWare One and LAS. Never add a number the owner hasn't confirmed.
+- Tooltips for Indian and finance terms: list in content/glossary.js, rendered by `Glossed`/`Term` (components/Term.jsx) in case-study body text, steps, hard rows, decisions, interview answers and screen captions.
+- Speed: hero headline uses a CSS rise (`.hl-rise`) instead of a JS fade; Compare and Laptop images lazy-load; 36 PNGs losslessly recompressed (pixel-identical). Mobile Lighthouse: home 63 → 79, ARC 75 → 89.
+- Method side is slightly smaller (`.method-h`). The tools list is now an interactive toolkit (components/ToolBox.jsx): tap or lift the lid, tools spring out, drag them (they snap back), tap one for its `use` line (content/site.js TOOLS), mark "I use it too" for a shared-tools count; the line adapts to the visitor's role.
+- Journey: the ticket sits close to the EBIXCASH board (`.journey-head` gap); the train runs Yavatmal → Mumbai on a CSS loop (`jt-run`), off with reduced motion.

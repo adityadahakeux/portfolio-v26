@@ -6,7 +6,8 @@ import SmoothScroll from '@/components/SmoothScroll';
 import AskHero, { Chapter } from '@/components/fintech/AskHero';
 import Hard from '@/components/fintech/Hard';
 import Rail from '@/components/fintech/Rail';
-import { Decisions, InterviewStories } from '@/components/Decisions';
+import { Decisions, InterviewStories, TrueToday } from '@/components/Decisions';
+import { Glossed } from '@/components/Term';
 import { Reveal, CountUp, EASE, BrowserFrame, Laptop } from '@/components/ui';
 
 // LOAN AGAINST SECURITIES (Digital LAS) — case study.
@@ -275,10 +276,16 @@ function Shipped() {
 
 /* ─────────── key decisions + interview stories ─────────── */
 const DECISIONS = [
-  { d: 'Triage the brief before designing anything.', why: 'A 28-page brief covered 17 screens of a product already in production.', cost: 'Three screens were left as they were (two background-only, one checked for order only). Less visual uniformity, less risk to a live product.' },
-  { d: 'Merge four login screens into one, with inline OTP.', why: 'Each extra screen before the loan even starts is a place to drop off.', cost: 'One screen now carries more states: typing, OTP sent, verified, error. Continue unlocks only when the checks pass.', principle: 'Visibility of system status' },
-  { d: 'One status pattern for every outside partner.', why: 'KYC, pledge, e-mandate and video KYC all depend on partners that can be slow, pending or failing.', cost: 'Partner-specific detail is flattened into three states: not started, in progress, done. Reused across the journey.', principle: 'Visibility of system status' },
-  { d: 'Make consent unlock only after scrolling to the end of the terms.', why: 'This is a loan secured on the borrower’s own investments. Agreeing without reading is the mistake to prevent.', cost: 'Deliberate friction, added to one step on purpose.', principle: 'Error prevention' },
+  { d: 'Triage the brief before designing anything.', why: 'A 28-page brief covered 17 screens of a product already in production.', cost: 'Three screens were left as they were (two background-only, one checked for order only). Less visual uniformity, less risk to a live product.', shot: { note: ['17 screens mapped', '14 with real UI work', '3 left alone: 2 background-only, 1 order check'] } },
+  { d: 'Merge four login screens into one, with inline OTP.', why: 'Each extra screen before the loan even starts is a place to drop off.', cost: 'One screen now carries more states: typing, OTP sent, verified, error. Continue unlocks only when the checks pass.', principle: 'Visibility of system status', shot: { src: '/las/login.png', kind: 'browser', x: 72, y: 56 } },
+  { d: 'One status pattern for every outside partner.', why: 'KYC, pledge, e-mandate and video KYC all depend on partners that can be slow, pending or failing.', cost: 'Partner-specific detail is flattened into three states: not started, in progress, done. Reused across the journey.', principle: 'Visibility of system status', shot: { src: '/las/kyc.png', kind: 'browser', x: 59, y: 46 } },
+  { d: 'Make consent unlock only after scrolling to the end of the terms.', why: 'This is a loan secured on the borrower’s own investments. Agreeing without reading is the mistake to prevent.', cost: 'Deliberate friction, added to one step on purpose.', principle: 'Error prevention', shot: { note: ['Scroll to the end of the terms', '→ then the consent box unlocks', 'Try it in chapter 06'] } },
+];
+const TRUTH = [
+  { v: '17', l: 'screens in one clickable journey' },
+  { v: '4 → 1', l: 'login screens merged, with inline OTP' },
+  { v: '2', l: 'reusable parts carrying every trust moment' },
+  { v: '0', l: 'API changes: front end only' },
 ];
 const STORIES = [
   { q: 'Tell me about designing within hard constraints.', a: 'The APIs could not change and the product was live. So every state was designed around the data the APIs already returned, and the revamp stayed front end only.' },
@@ -354,7 +361,7 @@ export default function LasCase() {
         <Chapter id="l-eco" no="07" kicker="The system around it" title={<>Outside partners everywhere, <em className="serif">one calm journey.</em></>}>
           <div className="lx-partners">
             <Reveal className="lx-partner is-core"><b>Digital LAS</b><span className="mono">the borrower sees only this</span></Reveal>
-            {PARTNERS.map(([n, d], i) => <Reveal key={n} className="lx-partner" delay={i * 0.06}><b>{n}</b><span className="mono">{d}</span></Reveal>)}
+            {PARTNERS.map(([n, d], i) => <Reveal key={n} className="lx-partner" delay={i * 0.06}><b><Glossed text={n} /></b><span className="mono">{d}</span></Reveal>)}
           </div>
           <div className="lx-outcome">
             <p className="mono eyebrow">What I delivered</p>
@@ -363,12 +370,16 @@ export default function LasCase() {
           </div>
         </Chapter>
 
-        <Chapter id="l-decisions" no="08" kicker="Key decisions" title={<>Four calls, <em className="serif">and what each one cost.</em></>}>
+        <Chapter id="l-decisions" no="08" kicker="Key decisions" title={<>Four calls, <em className="serif">pinned on the screen.</em></>}>
           <Decisions items={DECISIONS} />
         </Chapter>
 
         <Chapter id="l-interview" no="09" kicker="Interview stories" title={<>Where this project <em className="serif">answers the hard questions.</em></>}>
           <InterviewStories items={STORIES} />
+        </Chapter>
+
+        <Chapter id="l-true" no="10" kicker="What’s true today" title={<>Agreed as a prototype, <em className="serif">built in the product.</em></>} night>
+          <TrueToday items={TRUTH} />
         </Chapter>
 
         <Link href="/work/moneyware-one" className="fx-next night" style={{ '--n': '#6D4BD8' }}>

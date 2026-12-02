@@ -38,14 +38,16 @@ export const METHOD = [
   { no: '06', name: 'Systematise, then ship', d: 'Components, tokens and a type scale, so the fiftieth screen still looks like the first. On MoneyWare One I ship many UI changes myself, through tightly scoped prompts in Claude Code, and read every diff.', tags: ['Design system', 'Design tokens', 'Design to code', 'QA'] },
 ];
 
+// `use`: one line on what each tool is for in my work, shown when a visitor
+// taps it in the toolkit (components/ToolBox.jsx).
 export const TOOLS = [
-  { name: 'Figma', logo: '/tools/figma.png' },
-  { name: 'Miro', logo: '/tools/miro.png' },
-  { name: 'Claude', logo: '/tools/claude.png' },
-  { name: 'ChatGPT', logo: '/tools/chatgpt.png' },
-  { name: 'Cursor', logo: '/tools/cursor.png' },
-  { name: 'Jira', logo: '/tools/jira.png' },
-  { name: 'Gemini Notebook', logo: '/tools/notebook.png' },
+  { name: 'Figma', logo: '/tools/figma.png', use: 'Where every screen, prototype and design system lives.' },
+  { name: 'Miro', logo: '/tools/miro.png', use: 'Flows, journey maps and the messy thinking before Figma.' },
+  { name: 'Claude', logo: '/tools/claude.png', use: 'Claude Code ships my UI changes on MoneyWare One, one scoped prompt at a time.' },
+  { name: 'ChatGPT', logo: '/tools/chatgpt.png', use: 'A second opinion on copy, research questions and edge cases.' },
+  { name: 'Cursor', logo: '/tools/cursor.png', use: 'Reading the code behind a screen before I change its design.' },
+  { name: 'Jira', logo: '/tools/jira.png', use: 'Where design work meets the sprint: tickets, handoff, status.' },
+  { name: 'Gemini Notebook', logo: '/tools/notebook.png', use: 'Turning long briefs and documents into something I can design from.' },
 ];
 
 export const ARCHIVE = [

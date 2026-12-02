@@ -6,7 +6,7 @@ import SmoothScroll from '@/components/SmoothScroll';
 import AskHero, { Chapter } from '@/components/fintech/AskHero';
 import Hard from '@/components/fintech/Hard';
 import Rail from '@/components/fintech/Rail';
-import { Decisions, InterviewStories } from '@/components/Decisions';
+import { Decisions, InterviewStories, TrueToday } from '@/components/Decisions';
 import { ShotsBlock } from '@/components/AppJourney';
 import { Compare, Reveal, EASE } from '@/components/ui';
 
@@ -215,10 +215,16 @@ function Nameplate() {
 
 /* ─────────── key decisions + interview stories ─────────── */
 const DECISIONS = [
-  { d: 'Lead every screen with the answer, and keep the detail one step away.', why: 'Relationship managers read these screens with the client sitting beside them. The first question is always how the money is doing.', cost: 'Secondary widgets moved down or behind a tap. Some users lose one-glance access to data they rarely need.', principle: 'Aesthetic and minimalist design' },
-  { d: 'Design patterns with variants, not one-off screens.', why: 'Every client runs a differently configured MoneyWare One.', cost: 'Less freedom on any single screen. Each design has to hold up across every configuration, not just the one in front of me.', principle: 'Consistency and standards' },
-  { d: 'Ship UI changes myself, through scoped prompts in Claude Code.', why: 'Designs waited for handover, and every handover lost detail.', cost: 'Strict guardrails: one page or component at a time, and no API, payment, KYC or configurator logic. Bigger changes still go to engineering.' },
-  { d: 'Propose a client nameplate that is always in the header.', why: 'Many clients a day, some with the same name. Acting in the wrong portfolio is the costliest mistake on the platform.', cost: 'Permanent space in the header, plus a two-step switch. Shown here as a proposal.', principle: 'Error prevention' },
+  { d: 'Lead every screen with the answer, and keep the detail one step away.', why: 'Relationship managers read these screens with the client sitting beside them. The first question is always how the money is doing.', cost: 'Secondary widgets moved down or behind a tap. Some users lose one-glance access to data they rarely need.', principle: 'Aesthetic and minimalist design', shot: { src: '/gamma/dashboard-after.png', kind: 'browser', x: 10, y: 28 } },
+  { d: 'Design patterns with variants, not one-off screens.', why: 'Every client runs a differently configured MoneyWare One.', cost: 'Less freedom on any single screen. Each design has to hold up across every configuration, not just the one in front of me.', principle: 'Consistency and standards', shot: { src: '/gamma/dashboard-after.png', kind: 'browser', x: 31, y: 53 } },
+  { d: 'Ship UI changes myself, through scoped prompts in Claude Code.', why: 'Designs waited for handover, and every handover lost detail.', cost: 'Strict guardrails: one page or component at a time, and no API, payment, KYC or configurator logic. Bigger changes still go to engineering.', shot: { note: ['$ claude › one page, one scoped prompt', '✓ git status checked · existing work kept', '✓ root cause found · 1 file changed', '✓ diff and report read before merge'] } },
+  { d: 'Propose a client nameplate that is always in the header.', why: 'Many clients a day, some with the same name. Acting in the wrong portfolio is the costliest mistake on the platform.', cost: 'Permanent space in the header, plus a two-step switch. Shown here as a proposal.', principle: 'Error prevention', shot: { src: '/gamma/dashboard-after.png', kind: 'browser', x: 77, y: 5 } },
+];
+const TRUTH = [
+  { v: 'Live', l: 'in daily use by relationship managers' },
+  { v: '2', l: 'core screens rebuilt: client dashboard and fund factsheet' },
+  { v: '6', l: 'steps in the investor journey, plan to track' },
+  { v: '11', l: 'sections in every prompt I ship UI changes with' },
 ];
 const STORIES = [
   { q: 'How do you work with engineering?', a: 'For UI changes I write an eleven-section prompt, run it in Claude Code, and read the diff and report before anything is merged. The guardrails keep business logic out of my hands on purpose.' },
@@ -306,12 +312,16 @@ export default function GammaCase() {
           <Reveal><Nameplate /></Reveal>
         </Chapter>
 
-        <Chapter id="g-decisions" no="07" kicker="Key decisions" title={<>Four calls, <em className="serif">and what each one cost.</em></>}>
+        <Chapter id="g-decisions" no="07" kicker="Key decisions" title={<>Four calls, <em className="serif">pinned on the screen.</em></>}>
           <Decisions items={DECISIONS} />
         </Chapter>
 
         <Chapter id="g-interview" no="08" kicker="Interview stories" title={<>Where this project <em className="serif">answers the hard questions.</em></>}>
           <InterviewStories items={STORIES} />
+        </Chapter>
+
+        <Chapter id="g-true" no="09" kicker="What’s true today" title={<>Live, used daily, <em className="serif">still moving.</em></>} night>
+          <TrueToday items={TRUTH} />
         </Chapter>
 
         <Link href="/work/las" className="fx-next night" style={{ '--n': '#0E8A6A' }}>
