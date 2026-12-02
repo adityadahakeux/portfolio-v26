@@ -4,8 +4,10 @@ import Link from 'next/link';
 import { motion, useScroll, useTransform, useSpring } from 'framer-motion';
 import SmoothScroll from '@/components/SmoothScroll';
 import { WORK, workBySlug } from '@/content/work';
+import { DEFAULT_ORDER, MORE_WORK } from '@/lib/roles';
 import { ScrollPhone, JourneyBlock, ScrollBrowser, ShotsBlock } from '@/components/AppJourney';
 import Hard from '@/components/fintech/Hard';
+import { Decisions, InterviewStories } from '@/components/Decisions';
 import ProofVideo from '@/components/ProofVideo';
 import { Laptop, ImageSlot, Em, Reveal, MaskLines, BrowserFrame, PhoneFrame, Compare, CountUp, EASE } from '@/components/ui';
 
@@ -191,15 +193,21 @@ const BLOCKS = {
   text: TextBlock, image: ImageBlock, phones: PhonesBlock, steps: StepsBlock, signals: SignalsBlock,
   gap: GapBlock, credit: CreditBlock, quote: QuoteBlock, stats: StatsBlock, record: RecordBlock,
   video: ({ b }) => <Reveal className="cs-video"><ProofVideo id={b.id} name={b.name} label={b.label} /></Reveal>,
-  logos: LogosBlock, journey: JourneyBlock, site: ScrollBrowser, shots: ShotsBlock, hard: ({ b }) => <Hard items={b.items} />, compare: ({ b }) => <Reveal><Compare before={b.before} after={b.after} caption={b.caption} /></Reveal>,
+  logos: LogosBlock, journey: JourneyBlock, site: ScrollBrowser, shots: ShotsBlock, hard: ({ b }) => <Hard items={b.items} />, decisions: ({ b }) => <Decisions items={b.items} />, ask: ({ b }) => <InterviewStories items={b.items} />, compare: ({ b }) => <Reveal><Compare before={b.before} after={b.after} caption={b.caption} /></Reveal>,
 };
 
 /* ─────────── page ─────────── */
 
 export default function CaseStudy({ slug }) {
   const w = workBySlug(slug);
-  const idx = WORK.findIndex((x) => x.slug === slug);
-  const next = WORK[(idx + 1) % WORK.length];
+  // Main projects count and loop among themselves; "More shipped work" pages
+  // walk through each other, then hand back to the first main project.
+  const idx = DEFAULT_ORDER.indexOf(slug);
+  const isMore = idx === -1;
+  const mi = MORE_WORK.indexOf(slug);
+  const nextSlug = !isMore ? DEFAULT_ORDER[(idx + 1) % DEFAULT_ORDER.length]
+    : MORE_WORK[mi + 1] || DEFAULT_ORDER[0];
+  const next = workBySlug(nextSlug) || WORK[0];
   const [active, setActive] = useState(0);
 
   const { scrollYProgress } = useScroll();
@@ -233,7 +241,7 @@ export default function CaseStudy({ slug }) {
           <div className="wrap">
             <div className="cs-crumbs mono">
               <Link href="/#work" className="link-back">← All work</Link>
-              <span>Case study {String(idx + 1).padStart(2, '0')} / {String(WORK.length).padStart(2, '0')}</span>
+              <span>{isMore ? 'More shipped work' : `Case study ${String(idx + 1).padStart(2, '0')} / ${String(DEFAULT_ORDER.length).padStart(2, '0')}`}</span>
             </div>
             <motion.p className="mono cs-name" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.6 }}>
               <i style={{ background: w.accent }} /> {w.name}

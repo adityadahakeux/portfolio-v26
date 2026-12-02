@@ -6,6 +6,7 @@ import SmoothScroll from '@/components/SmoothScroll';
 import AskHero, { Chapter } from '@/components/fintech/AskHero';
 import Hard from '@/components/fintech/Hard';
 import Rail from '@/components/fintech/Rail';
+import { Decisions, InterviewStories } from '@/components/Decisions';
 import { Reveal, CountUp, EASE, BrowserFrame, Laptop } from '@/components/ui';
 
 // LOAN AGAINST SECURITIES (Digital LAS) — case study.
@@ -272,6 +273,19 @@ function Shipped() {
   );
 }
 
+/* ─────────── key decisions + interview stories ─────────── */
+const DECISIONS = [
+  { d: 'Triage the brief before designing anything.', why: 'A 28-page brief covered 17 screens of a product already in production.', cost: 'Three screens were left as they were (two background-only, one checked for order only). Less visual uniformity, less risk to a live product.' },
+  { d: 'Merge four login screens into one, with inline OTP.', why: 'Each extra screen before the loan even starts is a place to drop off.', cost: 'One screen now carries more states: typing, OTP sent, verified, error. Continue unlocks only when the checks pass.', principle: 'Visibility of system status' },
+  { d: 'One status pattern for every outside partner.', why: 'KYC, pledge, e-mandate and video KYC all depend on partners that can be slow, pending or failing.', cost: 'Partner-specific detail is flattened into three states: not started, in progress, done. Reused across the journey.', principle: 'Visibility of system status' },
+  { d: 'Make consent unlock only after scrolling to the end of the terms.', why: 'This is a loan secured on the borrower’s own investments. Agreeing without reading is the mistake to prevent.', cost: 'Deliberate friction, added to one step on purpose.', principle: 'Error prevention' },
+];
+const STORIES = [
+  { q: 'Tell me about designing within hard constraints.', a: 'The APIs could not change and the product was live. So every state was designed around the data the APIs already returned, and the revamp stayed front end only.' },
+  { q: 'How do you decide what not to redesign?', a: 'I mapped all 17 screens first. Fourteen needed real UI work; three did not, and I left them alone rather than redesign for the sake of it.' },
+  { q: 'Where did you add friction on purpose?', a: 'Consent. The checkbox stays disabled until the borrower has scrolled to the end of the terms, because the pledge puts their investments on the line.' },
+];
+
 /* ─────────── page ─────────── */
 export default function LasCase() {
   return (
@@ -347,6 +361,14 @@ export default function LasCase() {
             <h3 className="h3">The whole journey, <em className="serif">clickable before it was built.</em></h3>
             <p className="lede">S1 to S17 as one clickable prototype, agreed before code changed.</p>
           </div>
+        </Chapter>
+
+        <Chapter id="l-decisions" no="08" kicker="Key decisions" title={<>Four calls, <em className="serif">and what each one cost.</em></>}>
+          <Decisions items={DECISIONS} />
+        </Chapter>
+
+        <Chapter id="l-interview" no="09" kicker="Interview stories" title={<>Where this project <em className="serif">answers the hard questions.</em></>}>
+          <InterviewStories items={STORIES} />
         </Chapter>
 
         <Link href="/work/moneyware-one" className="fx-next night" style={{ '--n': '#6D4BD8' }}>

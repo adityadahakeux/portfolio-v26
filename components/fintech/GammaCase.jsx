@@ -6,6 +6,7 @@ import SmoothScroll from '@/components/SmoothScroll';
 import AskHero, { Chapter } from '@/components/fintech/AskHero';
 import Hard from '@/components/fintech/Hard';
 import Rail from '@/components/fintech/Rail';
+import { Decisions, InterviewStories } from '@/components/Decisions';
 import { ShotsBlock } from '@/components/AppJourney';
 import { Compare, Reveal, EASE } from '@/components/ui';
 
@@ -212,6 +213,19 @@ function Nameplate() {
   );
 }
 
+/* ─────────── key decisions + interview stories ─────────── */
+const DECISIONS = [
+  { d: 'Lead every screen with the answer, and keep the detail one step away.', why: 'Relationship managers read these screens with the client sitting beside them. The first question is always how the money is doing.', cost: 'Secondary widgets moved down or behind a tap. Some users lose one-glance access to data they rarely need.', principle: 'Aesthetic and minimalist design' },
+  { d: 'Design patterns with variants, not one-off screens.', why: 'Every client runs a differently configured MoneyWare One.', cost: 'Less freedom on any single screen. Each design has to hold up across every configuration, not just the one in front of me.', principle: 'Consistency and standards' },
+  { d: 'Ship UI changes myself, through scoped prompts in Claude Code.', why: 'Designs waited for handover, and every handover lost detail.', cost: 'Strict guardrails: one page or component at a time, and no API, payment, KYC or configurator logic. Bigger changes still go to engineering.' },
+  { d: 'Propose a client nameplate that is always in the header.', why: 'Many clients a day, some with the same name. Acting in the wrong portfolio is the costliest mistake on the platform.', cost: 'Permanent space in the header, plus a two-step switch. Shown here as a proposal.', principle: 'Error prevention' },
+];
+const STORIES = [
+  { q: 'How do you work with engineering?', a: 'For UI changes I write an eleven-section prompt, run it in Claude Code, and read the diff and report before anything is merged. The guardrails keep business logic out of my hands on purpose.' },
+  { q: 'How do you design for a high-stakes mistake?', a: 'The nameplate proposal: the client name and ID are always visible, and switching takes two deliberate steps with a confirmation, because two clients can share a name.' },
+  { q: 'What do you do when you are the only designer?', a: 'I write the options, trade-offs and decision down, so product and engineering can challenge them, and I design patterns with variants so one design holds across every client configuration.' },
+];
+
 /* ─────────── page ─────────── */
 export default function GammaCase() {
   return (
@@ -257,9 +271,9 @@ export default function GammaCase() {
             <p className="lede gx-dash-lede">The first screen after login. Drag to compare.</p>
             <Reveal className="gx-compare"><Compare before={DASHBOARD_BEFORE} after="/gamma/dashboard-after.png" caption="MoneyWare One · client dashboard" ratio="1920 / 936" /></Reveal>
             <ul className="gx-dash-notes">
-              <li><b>The answer first</b>Value, P&amp;L, cash and the next action, together</li>
-              <li><b>Risk on the home screen</b>Profile, score, and whether the portfolio fits it</li>
-              <li><b>Widgets with real numbers</b>Counts, amounts, labelled cards</li>
+              <li><b>The answer first</b>Value, P&amp;L, cash and the next action, together<span className="mono gx-pr">Visibility of system status</span></li>
+              <li><b>Risk on the home screen</b>Profile, score, and whether the portfolio fits it<span className="mono gx-pr">Recognition rather than recall</span></li>
+              <li><b>Widgets with real numbers</b>Counts, amounts, labelled cards<span className="mono gx-pr">Aesthetic and minimalist design</span></li>
             </ul>
           </Chapter>
         )}
@@ -290,6 +304,14 @@ export default function GammaCase() {
         <Chapter id="g-plate" no="06" kicker="A detail that matters" title={<>Always know <em className="serif">whose portfolio you’re in.</em></>}>
           <p className="lede">Many clients a day. The wrong one is the costliest mistake.</p>
           <Reveal><Nameplate /></Reveal>
+        </Chapter>
+
+        <Chapter id="g-decisions" no="07" kicker="Key decisions" title={<>Four calls, <em className="serif">and what each one cost.</em></>}>
+          <Decisions items={DECISIONS} />
+        </Chapter>
+
+        <Chapter id="g-interview" no="08" kicker="Interview stories" title={<>Where this project <em className="serif">answers the hard questions.</em></>}>
+          <InterviewStories items={STORIES} />
         </Chapter>
 
         <Link href="/work/las" className="fx-next night" style={{ '--n': '#0E8A6A' }}>

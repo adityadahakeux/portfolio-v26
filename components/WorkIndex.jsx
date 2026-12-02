@@ -3,11 +3,12 @@ import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { motion, AnimatePresence, useMotionValue, useSpring, LayoutGroup } from 'framer-motion';
 import { WORK } from '@/content/work';
-import { ROLES } from '@/lib/roles';
+import { ROLES, MORE_WORK } from '@/lib/roles';
 import { useRole } from '@/components/RoleContext';
 import { Reveal, EASE, ImageSlot } from '@/components/ui';
 
 // THE INDEX — five projects as five big lines of type, in the visitor's order.
+// Smaller shipped work (MORE_WORK in lib/roles.js) sits underneath as one quiet row.
 // Change the role and the rows physically move to their new places.
 // On desktop, a preview of the project follows the cursor over each row.
 
@@ -99,6 +100,23 @@ export default function WorkIndex() {
             ))}
           </ol>
         </LayoutGroup>
+
+        {/* MORE SHIPPED WORK — smaller-scope projects, kept findable but out of the main list. */}
+        <Reveal className="more-work">
+          <p className="mono more-work-h">More shipped work</p>
+          <ul className="more-work-list">
+            {MORE_WORK.map((s) => WORK.find((w) => w.slug === s)).filter(Boolean).map((w) => (
+              <li key={w.slug}>
+                <Link href={`/work/${w.slug}`} className="more-work-item" style={{ '--a': w.accent }}>
+                  <span className="more-work-name">{w.name}</span>
+                  <span className="more-work-line">{w.line}</span>
+                  <span className="more-work-meta mono">{w.sector} · {w.year}</span>
+                  <span className="more-work-arrow" aria-hidden>→</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </Reveal>
       </div>
       <Preview item={WORK.find((w) => w.slug === hover)} show={!!hover} />
     </section>

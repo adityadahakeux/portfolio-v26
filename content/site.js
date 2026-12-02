@@ -27,12 +27,15 @@ export const COMPANIES = [
   { src: '/logos/mysba.png', m: '/logos/m/mysba.png', h: 41, alt: 'Swavalambi Bharat Abhiyan' },
 ];
 
+// How I work as the only designer on a product: no research team, no design
+// team. Every stage below is something the case studies on this site show.
 export const METHOD = [
-  { no: '01', name: 'Research', d: 'I sit with the relationship managers, the field agents, the recovery team, until their vocabulary is mine.', tags: ['Stakeholder interviews', 'Domain immersion', 'Journey mapping'] },
-  { no: '02', name: 'Structure', d: 'Sitemaps, task flows, and every unhappy path. In finance the exception is the job, not the footnote.', tags: ['IA', 'Task flows', 'State logic', 'Edge cases'] },
-  { no: '03', name: 'Design', d: 'Low-fidelity first. If the flow fails in grey boxes, no amount of visual polish is going to save it.', tags: ['Lo-fi wireframes', 'Hi-fi UI', 'Clickable prototypes'] },
-  { no: '04', name: 'Systematise', d: 'Components, tokens, and a type scale, so the fiftieth screen still looks like the first one.', tags: ['Design system', 'Design tokens', 'Responsive'] },
-  { no: '05', name: 'Validate & hand off', d: 'Usability runs and a heuristic pass, then redlines an engineer can build from without asking me twice.', tags: ['Usability testing', 'Heuristic evaluation', 'Redlines', 'QA support'] },
+  { no: '01', name: 'Learn the domain first', d: 'I sit with the relationship managers, the field agents, the recovery team, until their vocabulary is mine. With no research team, the people doing the work are the research.', tags: ['Stakeholder interviews', 'Domain immersion', 'Journey mapping'] },
+  { no: '02', name: 'Map the system, not the screen', d: 'Sitemaps, task flows, and every unhappy path before any pixels. In finance the exception is the job, not the footnote: a failed OTP, a pending KYC partner, a pledge that never lands.', tags: ['IA', 'Task flows', 'State logic', 'Edge cases'] },
+  { no: '03', name: 'Write the decision down', d: 'With no design review built in, I put the options, the trade-offs and the decision in writing, and product and engineering can challenge it before it is built.', tags: ['Options & trade-offs', 'Decision notes', 'Stakeholder review'] },
+  { no: '04', name: 'Prototype before code changes', d: 'Low-fidelity first, then one clickable journey. The LAS revamp, all 17 screens, was agreed as a prototype before a line of code changed.', tags: ['Lo-fi wireframes', 'Hi-fi UI', 'Clickable prototypes'] },
+  { no: '05', name: 'Check it against principles and people', d: 'A heuristic pass to catch what I am too close to see, then usability runs with the people who will use it. Real behaviour beats my opinion.', tags: ['Heuristic evaluation', 'Usability testing'] },
+  { no: '06', name: 'Systematise, then ship', d: 'Components, tokens and a type scale, so the fiftieth screen still looks like the first. On MoneyWare One I ship many UI changes myself, through tightly scoped prompts in Claude Code, and read every diff.', tags: ['Design system', 'Design tokens', 'Design to code', 'QA'] },
 ];
 
 export const TOOLS = [

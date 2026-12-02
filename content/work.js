@@ -68,6 +68,13 @@ export const WORK = [
     },
     chapters: [
       {
+        label: 'The problem',
+        blocks: [
+          { type: 'text', kicker: 'The problem · signal integrity', title: 'The more the system demanded proof of work, *the less reliable that proof became.*', body: "ARC existed to give organisations visibility into field teams. But real-time reporting competed with the work itself. Under pressure, agents batch-updated from memory at day's end. What looked like operational truth was partly reconstruction." },
+          { type: 'gap' },
+        ],
+      },
+      {
         label: 'What made it hard',
         blocks: [
           { type: 'text', kicker: 'What made it hard', title: 'One product, *many kinds of field force.*' },
@@ -77,13 +84,6 @@ export const WORK = [
             { p: 'One domain, many verticals', f: 'One loop, vertical settings inside it' },
             { p: 'Reporting fought the work', f: 'Captured at the moment of work' },
           ] },
-        ],
-      },
-      {
-        label: 'The problem',
-        blocks: [
-          { type: 'text', kicker: 'The problem · signal integrity', title: 'The more the system demanded proof of work, *the less reliable that proof became.*', body: "ARC existed to give organisations visibility into field teams. But real-time reporting competed with the work itself. Under pressure, agents batch-updated from memory at day's end. What looked like operational truth was partly reconstruction." },
-          { type: 'gap' },
         ],
       },
       {
@@ -148,9 +148,32 @@ export const WORK = [
         ],
       },
       {
+        label: 'Key decisions',
+        blocks: [
+          { type: 'text', kicker: 'Key decisions · and what each one cost', title: 'Four calls that *shaped the product.*' },
+          { type: 'decisions', items: [
+            { d: 'Capture proof at the moment of work, not at the end of the day.', why: 'Agents batch-updated from memory after their shift, so the data was partly reconstruction.', cost: 'The field app has to be quick enough to use mid-visit. Every extra tap competes with the job itself.', principle: 'Match between system and the real world' },
+            { d: 'Four independent signals on every record: face, location, timestamp and a human comment.', why: 'One person could hold several agent IDs. No single signal was enough to trust a record.', cost: 'More data per record. In return, “customer was not available” counts as a valid, verified visit instead of a failure to hide.', principle: 'Error prevention' },
+            { d: 'Watch for anomalies at system level instead of demanding more proof from agents.', why: 'Asking the field for more proof made the proof less reliable.', cost: 'Governance moves to the admin side: the Potential Misuse Index and live alerts carry the load the field app no longer does.' },
+            { d: 'One loop, configured per organisation, with each vertical as settings inside it.', why: 'Banks, municipal bodies and any company with a field force had to run on the same product.', cost: 'A governed seven-stage setup before the first visit is logged. Slower to start, but no new product per client.' },
+          ] },
+        ],
+      },
+      {
         label: 'Judgment',
         blocks: [
           { type: 'quote', text: 'Accountability was preserved by decoupling reporting from completion, not by demanding more from the field.', note: 'Data collected at the right moment, not the worst one. The system absorbs the burden of proof so the field can absorb the work.' },
+        ],
+      },
+      {
+        label: 'Interview stories',
+        blocks: [
+          { type: 'text', kicker: 'In an interview, ask me about', title: 'Where this project *answers the hard questions.*' },
+          { type: 'ask', items: [
+            { q: 'Tell me about a system you designed that had to scale.', a: 'ARC runs one governed loop, from onboarding to payout, for 28,000+ agents. It is configured per organisation, which is how the same product went live at BMC Mumbai and KBZ Bank Malaysia.' },
+            { q: 'Tell me about a trade-off you made on purpose.', a: 'Treating “customer was not available” as a valid record. Forcing a completed visit would have looked cleaner on a dashboard and made the data less true.' },
+            { q: 'How do you design against fraud without punishing honest users?', a: 'Face match at onboarding and on every visit stops one person running several agent IDs, and anomaly detection at system level means honest agents are not asked for more proof.' },
+          ] },
         ],
       },
     ],
@@ -180,6 +203,18 @@ export const WORK = [
         label: 'The problem',
         blocks: [
           { type: 'text', kicker: 'The problem · mental models', title: 'IoT platforms mirror device topology, *not how people think about spaces.*', body: "People don't think in protocols and pairing. They think in spaces, intentions and outcomes, and the people running buildings need to govern infrastructure, not just toggle gadgets." },
+        ],
+      },
+      {
+        label: 'What made it hard',
+        blocks: [
+          { type: 'text', kicker: 'What made it hard', title: 'Many tenants, many devices, *two very different users.*' },
+          { type: 'hard', items: [
+            { p: 'Devices made sense to engineers, not occupants', f: 'Spaces and scenes on the surface' },
+            { p: 'Admins and occupants want different things', f: 'One data model, two altitudes' },
+            { p: 'Organisations, properties, billing, plans', f: 'Policy flows down one hierarchy' },
+            { p: '300+ screens across web, Android and iOS', f: 'Every screen hangs off the same model' },
+          ] },
         ],
       },
       {
@@ -227,9 +262,32 @@ export const WORK = [
         ],
       },
       {
+        label: 'Key decisions',
+        blocks: [
+          { type: 'text', kicker: 'Key decisions · and what each one cost', title: 'Four calls that *shaped the product.*' },
+          { type: 'decisions', items: [
+            { d: 'Model spaces, not devices: organisation, property, space, device, scene.', why: 'People think in rooms and intentions, not protocols and pairing.', cost: 'Every device has to be placed in a space before it is useful. More set-up for the admin, less thinking for the occupant.', principle: 'Match between system and the real world' },
+            { d: 'One data model with two altitudes: the web admin governs, the mobile occupant controls.', why: 'The person running a building and the person living in a room need different products.', cost: 'Two surfaces that must stay in step on the same model, across 300+ screens.', principle: 'Consistency and standards' },
+            { d: 'Make automation the centrepiece: IF a condition, THEN a scene or device.', why: 'A platform that only toggles gadgets is a remote control, not infrastructure.', cost: 'A rule builder is harder to learn than a switch, so it lives with the admin, while the occupant gets one-screen control.' },
+            { d: 'Show energy in kWh on every group card and device, on web and mobile.', why: 'Consumption buried in a report is consumption nobody acts on.', cost: 'More numbers on everyday screens, kept small so control still comes first.', principle: 'Visibility of system status' },
+          ] },
+        ],
+      },
+      {
         label: 'Judgment',
         blocks: [
           { type: 'quote', text: 'The interface mirrors how people think about spaces, not how devices network.', note: 'Spaces, intentions and outcomes at the surface. Protocols, pairing and policy beneath it.' },
+        ],
+      },
+      {
+        label: 'Interview stories',
+        blocks: [
+          { type: 'text', kicker: 'In an interview, ask me about', title: 'Where this project *answers the hard questions.*' },
+          { type: 'ask', items: [
+            { q: 'How do you approach complex information architecture?', a: 'I started from the data model, not the screens: five levels from organisation down to scene, with policy flowing down. Navigation followed from that hierarchy.' },
+            { q: 'How do you design one product for two very different users?', a: 'Same hierarchy, two altitudes. The admin provisions and bills from the web; the occupant controls a room from the phone and never sees the governance underneath.' },
+            { q: 'How do you keep hundreds of screens consistent?', a: 'Over 300 screens across web, Android and iOS hang off one data model, so a device, a space or a scene means the same thing everywhere.' },
+          ] },
         ],
       },
     ],
@@ -260,6 +318,18 @@ export const WORK = [
         label: 'The problem',
         blocks: [
           { type: 'text', kicker: 'The problem', title: "Construction merchants don't shop. *They procure, on credit, on trust.*", body: "They buy against project timelines, on credit, in an industry that runs offline and on relationships. Designing TruMac with consumer-commerce patterns produced a product that felt familiar and failed operationally. The real challenge wasn't the catalog. It was extending trust without a credit bureau." },
+        ],
+      },
+      {
+        label: 'What made it hard',
+        blocks: [
+          { type: 'text', kicker: 'What made it hard', title: 'An offline trade, *running on trust.*' },
+          { type: 'hard', items: [
+            { p: 'Merchants buy on credit, offline, on trust', f: 'A credit line built into the app' },
+            { p: 'No credit bureau to lean on', f: 'GST document and shop photo at the door' },
+            { p: 'A trade that was new to apps', f: 'A storefront they already understand' },
+            { p: 'Procurement, not shopping', f: 'GST, HSN codes and net price in the cart' },
+          ] },
         ],
       },
       {
@@ -324,9 +394,32 @@ export const WORK = [
         ],
       },
       {
+        label: 'Key decisions',
+        blocks: [
+          { type: 'text', kicker: 'Key decisions · and what each one cost', title: 'Four calls that *shaped the product.*' },
+          { type: 'decisions', items: [
+            { d: 'A familiar consumer storefront on top.', why: 'Adoption in an offline trade depends on the app feeling like something merchants already understand.', cost: 'The disguise has to drop at the cart, where procurement accounting (GST split, HSN codes, net price) takes over.', principle: 'Match between system and the real world' },
+            { d: 'Verification is the front door: GST document and a photo of the shop.', why: 'With no credit bureau, the product had to prove a real, registered, physical business before extending credit.', cost: 'More effort at sign-up, accepted because credit does not exist without it.', principle: 'Error prevention' },
+            { d: 'Show the credit line before the order, not after it.', why: 'For these merchants the credit limit is the relationship; they plan purchases around it.', cost: 'A busier checkout: an allocation step decides how much of each order goes on credit.', principle: 'Visibility of system status' },
+            { d: 'Referrals pay in credits, not cash.', why: 'Every new merchant should enter the same verification-and-credit loop that keeps existing ones.', cost: 'A less flashy reward than cash, in exchange for growth that strengthens the core product.' },
+          ] },
+        ],
+      },
+      {
         label: 'Judgment',
         blocks: [
           { type: 'quote', text: 'The credit limit belonged before the order, not buried after it.', note: 'Familiarity on top. Embedded finance underneath.' },
+        ],
+      },
+      {
+        label: 'Interview stories',
+        blocks: [
+          { type: 'text', kicker: 'In an interview, ask me about', title: 'Where this project *answers the hard questions.*' },
+          { type: 'ask', items: [
+            { q: 'When did you use a familiar pattern on purpose?', a: 'TruMac looks like e-commerce so merchants trust it on day one. The cart is where it shows its real job: procurement accounting and credit.' },
+            { q: 'How do you design for trust in a financial product?', a: 'Verification comes before credit: a GST document and a shop photo prove the business is real. Then the credit limit is shown before the order, not buried after it.' },
+            { q: 'How did growth fit into the product design?', a: 'Referrals pay 100 credits each, not cash, so every new merchant enters the same verification-and-credit loop.' },
+          ] },
         ],
       },
     ],

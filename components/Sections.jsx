@@ -24,7 +24,7 @@ export function Credentials() {
   );
 }
 
-/* ─────────────── Method: five stages, a line that fills as you read ─────────────── */
+/* ─────────────── Method: six stages, a line that fills as you read ─────────────── */
 export function Method() {
   const ref = useRef(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start 0.7', 'end 0.6'] });
@@ -33,8 +33,9 @@ export function Method() {
     <section className="method" id="method" data-section="Method">
       <div className="wrap method-grid">
         <div className="method-side">
-          <Reveal as="p" className="mono eyebrow">Method · every project</Reveal>
-          <MaskLines className="h2" lines={["I don't design screens.", 'I find the system underneath a problem,', '*then make it usable.*']} />
+          <Reveal as="p" className="mono eyebrow">Method · as the only designer</Reveal>
+          <MaskLines className="h2" lines={['No research team. No design team.', '*A method that holds up anyway.*']} />
+          <Reveal as="p" className="lede method-lede" delay={0.05}>Most of the products on this site were designed without a design team around me. This is how I keep the work honest without a design review built in.</Reveal>
           <Reveal className="tools" delay={0.1}>
             <p className="mono">Tools I work in, day to day</p>
             <ul className="tool-row">{TOOLS.map((t, i) => (

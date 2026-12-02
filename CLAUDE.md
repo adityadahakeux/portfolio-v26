@@ -148,3 +148,11 @@ Rule: quiet everywhere, loud in three places — the railway board (`components/
 - Header line is "Product Designer · designing in Mumbai" (no years). "3.5+ years" stays only on the back of the ID badge.
 - Chat pill and chip hover use dark text on orange (white failed contrast). Chai is now a kettle pour (2.7 s).
 - Images must not be draggable inside the desk or the browser cancels our drag (handled by a dragstart guard).
+
+## Senior pass (Dec 2026)
+- Main work list is five projects: MoneyWare One, LAS, ARC, INDHI, TruMac (`DEFAULT_ORDER` in lib/roles.js). SAKSHAM and Secure Debt are `MORE_WORK`: shown as a small "More shipped work" row under the list (WorkIndex.jsx); their pages stay live. Never call that row the archive.
+- Case-study counter and "Next project" loop over the five main projects only (CaseStudy.jsx).
+- Homepage before/after (Proof.jsx) has `PRINCIPLES`: each fix tied to a Nielsen heuristic.
+- Method (content/site.js `METHOD`) is written as "the only designer": six stages, each backed by a case study.
+- Every main case study has "Key decisions" (decision, why, trade-off, principle) and "Interview stories" (question → the part that answers it). Shared components in components/Decisions.jsx; block types `decisions` and `ask` in work.js; MoneyWare One and LAS use them as chapters 07–08 and 08–09. Trade-off lines must stay true; the owner checks them.
+- Logos and all other homepage sections untouched in this pass.

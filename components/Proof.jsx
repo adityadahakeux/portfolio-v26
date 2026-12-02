@@ -12,6 +12,15 @@ import { Compare, Reveal, MaskLines, BrowserFrame, PhoneFrame, ImageSlot, Laptop
 // section shows labelled placeholders.
 const REBUILT = { before: '/gamma/dashboard-before.png', after: '/gamma/dashboard-after.png' };
 
+// What changed on that screen, each tied to the usability principle behind it
+// (Nielsen's heuristics). Facts only: every line describes the live screen.
+const PRINCIPLES = [
+  { h: 'Visibility of system status', t: 'Value, invested, profit and loss and cash sit together in the first card. How is the money doing is answered before any scroll.' },
+  { h: 'Recognition rather than recall', t: 'The client’s risk profile, score and date are on the home screen, so nobody has to remember them or go looking.' },
+  { h: 'Aesthetic and minimalist design', t: 'One clear order of importance replaces a grid of separate widgets that all shouted at the same volume.' },
+  { h: 'Flexibility and efficiency of use', t: 'The next action sits beside the numbers it depends on, so the relationship manager acts from where they read.' },
+];
+
 // The reel, fintech first. `slot` items are placeholders for images to come:
 // give them a `src` (and remove `slot`) when the picture arrives.
 const REEL = [
@@ -76,6 +85,18 @@ export default function Proof() {
             ? <Compare before={REBUILT.before} after={REBUILT.after} caption="MoneyWare One · client dashboard" ratio="1920 / 936" />
             : <div className="slot-pair"><ImageSlot label="LAS screen · before" dark /><ImageSlot label="LAS screen · after" dark /></div>}
         </Reveal>
+        <div className="proof-why">
+          <Reveal as="p" className="mono eyebrow">Why it changed · the principle behind each fix</Reveal>
+          <ol className="proof-why-list">
+            {PRINCIPLES.map((x, i) => (
+              <Reveal as="li" key={x.h} className="proof-why-item" delay={i * 0.06} y={14}>
+                <span className="mono proof-why-no">{String(i + 1).padStart(2, '0')}</span>
+                <b>{x.h}</b>
+                <p>{x.t}</p>
+              </Reveal>
+            ))}
+          </ol>
+        </div>
       </div>
       <Reel />
     </section>
