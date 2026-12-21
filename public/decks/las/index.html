@@ -159,7 +159,7 @@ h2{font-size:clamp(28px,3.4vw,62px)}
 #qa button i{font-style:normal;color:var(--em)}
 #qa p{margin:0;max-height:0;overflow:hidden;transition:max-height .4s,padding .4s;padding:0 18px;color:var(--mute);font-size:clamp(13px,1vw,16px)}
 #qa p.open{max-height:180px;padding:6px 18px 8px}
-@media(max-width:900px){.dec{grid-template-columns:1fr;align-content:start;overflow:auto}.stage{height:auto}.cov{max-width:none}.cards,.boxes,.three{grid-template-columns:1fr}#tri{grid-template-columns:repeat(4,minmax(0,1fr))}.st span{display:none}.facts{grid-template-columns:1fr}.duo{grid-template-columns:1fr}#gal .g{width:88vw}}
+@media(max-width:900px){.cov{justify-content:flex-start;padding-top:2vh}.dec{grid-template-columns:1fr;align-content:start;overflow:auto}.stage{height:auto}.cov{max-width:none}.cards,.boxes,.three{grid-template-columns:1fr}#tri{grid-template-columns:repeat(4,minmax(0,1fr))}.st span{display:none}.facts{grid-template-columns:1fr}.duo{grid-template-columns:1fr}#gal .g{width:88vw}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.rv{opacity:1;transform:none}}
 </style>
 </head>
@@ -294,7 +294,7 @@ function rs(){const d=Math.min(devicePixelRatio||1,2),r=cv.getBoundingClientRect
 function rr(x,y,w,h,r){cx.beginPath();cx.moveTo(x+r,y);cx.arcTo(x+w,y,x+w,y+h,r);cx.arcTo(x+w,y+h,x,y+h,r);cx.arcTo(x,y+h,x,y,r);cx.arcTo(x,y,x+w,y,r);cx.closePath()}
 const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
 function frame(ts){if(!t0)t0=ts;const t=(ts-t0)/1000;cx.clearRect(0,0,W,H);
-const narrow=W<900,space=narrow?W:W*.46,vx=narrow?W*.5:W-space/2-10,vy=narrow?H*.78:H*.52,tw=Math.max(118,Math.min(150,space*.2)),vr=Math.min(H*.16,space*.15),k0=Math.min(1,(space/2-tw/2-14)/(vr*2.4));
+const narrow=W<900,space=narrow?W:W*.46,vx=narrow?W*.5:W-space/2-10,vy=narrow?H*.67:H*.52,tw=Math.max(118,Math.min(150,space*.2)),vr=narrow?Math.min(H*.1,W*.17):Math.min(H*.16,space*.15),k0=Math.min(1,(space/2-tw/2-14)/(vr*2.4));
 // orbit rings
 for(let k=0;k<3;k++){cx.strokeStyle=`rgba(14,138,106,${.12-k*.03})`;cx.lineWidth=1.5;cx.beginPath();cx.ellipse(vx,vy,vr*(1.5+k*.45)*k0,vr*(.75+k*.25),-.15,0,7);cx.stroke()}
 // vault body
@@ -312,7 +312,7 @@ const x=sx+(ox-sx)*e,y=sy+(oy-sy)*e,w=tw,hh=40;
 cx.globalAlpha=Math.min(1,p*2);cx.fillStyle='#FFFDF8';cx.strokeStyle='#E2DACB';cx.lineWidth=1;rr(x-w/2,y-hh/2,w,hh,10);cx.fill();cx.stroke();
 cx.fillStyle=h[1]==='Equity'?'#5B47D6':h[1]==='Bond'?'#E0881E':'#0E8A6A';cx.beginPath();cx.arc(x-w/2+16,y,5,0,7);cx.fill();
 cx.fillStyle='#13201A';cx.font='600 12px Inter, Arial';cx.textBaseline='middle';cx.fillText(h[0],x-w/2+28,y-6);cx.fillStyle='#5F6B63';cx.font='500 10px Inter, Arial';cx.fillText(h[1]+' · pledged',x-w/2+28,y+8);cx.globalAlpha=1});
-if(lock>0){cx.globalAlpha=lock;cx.fillStyle='#0B6B53';cx.font='600 14px JetBrains Mono, monospace';cx.textAlign='center';cx.fillText('PLEDGED · STILL INVESTED',vx,vy+vr*1.55);cx.textAlign='left';cx.globalAlpha=1}
+if(lock>0){cx.globalAlpha=lock;cx.fillStyle='#0B6B53';cx.font='600 14px JetBrains Mono, monospace';cx.textAlign='center';cx.fillText('PLEDGED · STILL INVESTED',vx,vy+vr*(narrow?2.05:1.55));cx.textAlign='left';cx.globalAlpha=1}
 raf=requestAnimationFrame(frame)}
 hooks[0]={enter(){rs();t0=0;cancelAnimationFrame(raf);if(RM){t0=performance.now()-20000}raf=requestAnimationFrame(frame)},leave(){cancelAnimationFrame(raf)}};
 addEventListener('resize',()=>{if(cur===0)rs()});
