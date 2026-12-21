@@ -1,4 +1,7 @@
-import GammaCase from '@/components/fintech/GammaCase';
+import FullDeck from '@/components/FullDeck';
+
+// MoneyWare One opens as a full-page interactive presentation.
+// The deck files live in /public/decks/moneyware-one/.
 
 export const metadata = {
   alternates: { canonical: '/work/moneyware-one' },
@@ -14,5 +17,5 @@ import { workBySlug } from '@/content/work';
 
 export default function Page() {
   const w = workBySlug('moneyware-one');
-  return (<><JsonLd data={[caseLd(w), crumbLd(w)]} /><GammaCase /></>);
+  return (<><JsonLd data={[caseLd(w), crumbLd(w)]} /><FullDeck title="MoneyWare One · case study" src="/decks/moneyware-one/index.html" /></>);
 }
