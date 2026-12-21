@@ -9,7 +9,8 @@ import { caseLd, crumbLd } from '@/lib/seo';
 export const dynamicParams = false;
 
 export function generateStaticParams() {
-  return WORK.filter((w) => w.chapters.length).map((w) => ({ slug: w.slug }));
+  // ARC has its own page (app/work/arc), which opens the presentation.
+  return WORK.filter((w) => w.chapters.length && w.slug !== 'arc').map((w) => ({ slug: w.slug }));
 }
 
 export function generateMetadata({ params }) {

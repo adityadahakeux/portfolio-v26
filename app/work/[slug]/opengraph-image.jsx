@@ -7,7 +7,7 @@ export const size = OG_SIZE;
 export const contentType = 'image/png';
 
 export function generateStaticParams() {
-  return WORK.filter((w) => w.chapters.length).map((w) => ({ slug: w.slug }));
+  return WORK.filter((w) => w.chapters.length && w.slug !== 'arc').map((w) => ({ slug: w.slug }));
 }
 
 export default async function OG({ params }) {
