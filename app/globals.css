@@ -1841,3 +1841,64 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .tools .tbx-badge { color: #fff; margin: 0; }
 .tools .tbx-me { color: var(--paper); margin: 0; }
 .tools .tbx-me.is-on { color: #fff; }
+
+/* =====================================================================
+   HERO RIGHT: "every dot is a real pixel" (components/desi/HeroSystem.jsx + systemEngine.js)
+   ===================================================================== */
+.sy { position: relative; width: 100%; max-width: 680px; margin-left: auto; user-select: none; -webkit-user-select: none; }
+.sy-stage { position: relative; z-index: 1; width: 100%; aspect-ratio: 1 / .7; max-height: clamp(360px, calc(100svh - 300px), 600px); touch-action: pan-y; cursor: grab; }
+.opening-copy { position: relative; z-index: 2; }
+.opening-map { position: relative; z-index: 1; }
+.sy-stage.is-drag { cursor: grabbing; }
+.sy-bleed { position: absolute; top: -16%; right: calc(-1 * var(--g)); bottom: -14%; left: -42%; pointer-events: none; }
+.sy-gl, .sy-flat { position: absolute; display: block; pointer-events: none; }
+.sy-gl { inset: 0; width: 100%; height: 100%; }
+.sy-flat { inset: 0; width: 100%; height: 100%; }
+.sy-flat { display: none; }
+.sy.no-gl .sy-bleed { display: none; }
+.sy.no-gl .sy-flat { display: block; transition: opacity .5s var(--ease); }
+
+/* the Figma selection frame around the work */
+.sy-sel { position: absolute; pointer-events: none; border: 1.5px solid var(--signal); transition: left .7s var(--ease), top .7s var(--ease), width .7s var(--ease), height .7s var(--ease), opacity .35s; }
+.sy-sel.is-off { opacity: 0; }
+.sy-sel > i { position: absolute; width: 9px; height: 9px; background: var(--paper); border: 1.5px solid var(--signal); }
+.sy-sel > i:nth-of-type(1) { left: -5px; top: -5px; } .sy-sel > i:nth-of-type(2) { right: -5px; top: -5px; }
+.sy-sel > i:nth-of-type(3) { left: -5px; bottom: -5px; } .sy-sel > i:nth-of-type(4) { right: -5px; bottom: -5px; }
+.sy-name { position: absolute; left: -1px; bottom: calc(100% + 8px); max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: .8rem; line-height: 1.2; color: var(--ink-3); }
+.sy-name b { color: var(--ink); font-weight: 500; }
+.sy-size { position: absolute; left: 50%; top: calc(100% + 9px); transform: translateX(-50%); background: var(--signal); color: #161512; font-size: .66rem; letter-spacing: .04em; padding: 3px 8px; border-radius: 4px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.sy-scan { position: absolute; left: -6px; right: -6px; top: 0; height: 2px; background: var(--signal); opacity: 0; box-shadow: 0 0 0 1px rgba(255,79,26,.25); }
+.sy-scan.is-run { animation: sy-scan .62s cubic-bezier(.45,0,.4,1) .98s both; }
+@keyframes sy-scan { 0% { top: 0; opacity: 1; } 92% { opacity: 1; } 100% { top: 100%; opacity: 0; } }
+
+/* the lens: hover the work to see the dots under it */
+.sy-lens { position: absolute; left: 0; top: 0; width: 150px; height: 150px; margin: -75px 0 0 -75px; border-radius: 50%; border: 1.5px solid var(--signal); box-shadow: 0 18px 40px -12px rgba(0,0,0,.6); pointer-events: none; opacity: 0; transform: scale(.6); transition: opacity .25s, transform .35s var(--ease); }
+.sy-lens.is-on { opacity: 1; transform: scale(1); }
+.sy-lens span { position: absolute; left: 50%; top: calc(100% + 6px); transform: translateX(-50%); font-size: .6rem; color: var(--signal); white-space: nowrap; }
+
+/* project rail + open link */
+.sy-bar { position: relative; z-index: 2; display: flex; align-items: center; justify-content: space-between; gap: 12px 20px; flex-wrap: wrap; margin-top: 18px; }
+.sy-rail { display: flex; flex-wrap: wrap; gap: 4px; }
+.sy-rail button { position: relative; padding: 7px 11px; border-radius: 8px; font-size: .84rem; color: var(--ink-3); transition: color .25s, background-color .25s; }
+.sy-rail button:hover { color: var(--ink); background: var(--card); }
+.sy-rail button.is-on { color: var(--ink); background: var(--card); box-shadow: inset 0 0 0 1px var(--rule); }
+.sy-rail button.is-on::before { content: ''; position: absolute; left: 11px; right: 11px; bottom: 3px; height: 2px; border-radius: 2px; background: var(--signal); transform-origin: left; animation: sy-fill var(--reel, 0s) linear both; }
+.sy.is-reel .sy-rail button.is-on::before { --reel: 5.6s; }
+@keyframes sy-fill { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+.sy-open { display: inline-flex; align-items: center; gap: 8px; height: 36px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--rule); font-size: .84rem; font-weight: 500; color: var(--ink); white-space: nowrap; transition: border-color .25s, background-color .25s, color .25s; }
+.sy-open:hover { border-color: var(--signal); background: var(--signal); color: #161512; }
+.sy-hint { position: relative; z-index: 2; margin-top: 12px; color: var(--ink-3); font-size: .66rem; letter-spacing: .06em; }
+
+@media (max-width: 760px) {
+  .sy { max-width: none; }
+  .sy-bleed { top: -10%; right: 0; bottom: -6%; left: 0; }
+  .sy-stage { aspect-ratio: 1 / .82; max-height: none; }
+  .sy-name { font-size: .74rem; }
+  .sy-rail button { padding: 6px 9px; font-size: .8rem; }
+  .sy-bar { margin-top: 12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sy-sel, .sy-lens { transition: none; }
+  .sy-scan.is-run, .sy-rail button.is-on::before { animation: none; }
+}
+

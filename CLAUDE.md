@@ -165,3 +165,10 @@ Rule: quiet everywhere, loud in three places — the railway board (`components/
 - Speed: hero headline uses a CSS rise (`.hl-rise`) instead of a JS fade; Compare and Laptop images lazy-load; 36 PNGs losslessly recompressed (pixel-identical). Mobile Lighthouse: home 63 → 79, ARC 75 → 89.
 - Method side is slightly smaller (`.method-h`). The tools list is now an interactive toolkit (components/ToolBox.jsx): tap or lift the lid, tools spring out, drag them (they snap back), tap one for its `use` line (content/site.js TOOLS), mark "I use it too" for a shared-tools count; the line adapts to the visitor's role.
 - Journey: the ticket sits close to the EBIXCASH board (`.journey-head` gap); the train runs Yavatmal → Mumbai on a CSS loop (`jt-run`), off with reduced motion.
+
+## Hero right side: "every dot is a real pixel" (Dec 2026, approved as a preview first)
+- Default hero (`Opening variant="desk"`) now renders `components/desi/HeroSystem.jsx` + `components/desi/systemEngine.js` (WebGL2). The old desk is still reachable as `variant="desk-classic"`.
+- Real screens in `public/hero/sys/` (from the case-study images), three per project, layered in depth (`SCENES` in systemEngine.js: x/y/w as shares of the scene box, z in px). Keep every screen real.
+- Dots swarm in and rebuild into the role's lead project (role.order[0]); hovering a chip previews it; "Just looking" runs a 5.6 s reel. Hover a screen = 220% lens on the sharp texture; drag = 3D turn; click = ripple; on touch a tap drops the lens.
+- Loose dots take the headline blank's colour: HeroHeadline dispatches `hl-word` with the colour.
+- Reduced motion or no WebGL2: plain crossfade of the composed screens. Styles: `.sy-*` at the end of globals.css.

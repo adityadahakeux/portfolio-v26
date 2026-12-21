@@ -44,6 +44,9 @@ export default function HeroHeadline({ hoverId }) {
     return () => clearInterval(t);
   }, [role, hoverId]);
 
+  // the hero's right side tints its loose dots with the word's colour
+  useEffect(() => { window.dispatchEvent(new CustomEvent('hl-word', { detail: COL[target] || COL.people })); }, [target]);
+
   // swap: old word rolls up and out, new word rolls up from below, the blank resizes
   useEffect(() => {
     if (target === shown) return undefined;

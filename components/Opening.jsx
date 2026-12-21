@@ -10,6 +10,7 @@ import { ChaiTyping } from '@/components/desi/Chai';
 import HeroCanvas from '@/components/desi/HeroCanvas';
 import HeroBoard from '@/components/desi/HeroBoard';
 import HeroDesk from '@/components/desi/HeroDesk';
+import HeroSystem from '@/components/desi/HeroSystem';
 import { PERSON } from '@/content/site';
 
 // THE OPENING — the first screen is a conversation, not a banner.
@@ -174,7 +175,7 @@ export default function Opening({ variant = 'desk' }) {
   // a chip that unmounts while the pointer is over it never says goodbye
   useEffect(() => { setChipHover(null); }, [role]);
   return (
-    <section className={`opening ${variant === 'desk' ? 'is-night' : ''}`} data-section="Introduction" id="top">
+    <section className={`opening ${variant === 'desk' || variant === 'desk-classic' ? 'is-night' : ''}`} data-section="Introduction" id="top">
       <div className="opening-grid wrap">
         <div className="opening-copy">
           <motion.div className="who" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.8 }}>
@@ -191,7 +192,7 @@ export default function Opening({ variant = 'desk' }) {
           <Conversation onHover={setChipHover} />
         </div>
         <motion.div className="opening-map" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 1.2, delay: 0.3 }}>
-          {variant === 'desk' ? <HeroDesk /> : variant === 'canvas' ? <HeroCanvas /> : variant === 'board' ? <HeroBoard /> : (<>
+          {variant === 'desk' ? <HeroSystem hoverId={role ? null : chipHover} /> : variant === 'desk-classic' ? <HeroDesk /> : variant === 'canvas' ? <HeroCanvas /> : variant === 'board' ? <HeroBoard /> : (<>
           <SystemMap active={role ? role.nodes : []} hover={hover} setHover={setHover} />
           <p className="mono map-cap" aria-live="polite">
             {hoverNode ? <><b>{hoverNode.label}</b> · {hoverNode.where}</>
