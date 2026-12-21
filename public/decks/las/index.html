@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Loan Against Securities case study</title>
+<meta name="claude:search" content="An interactive, full-page case study presentation for Digital LAS, a loan against securities journey. Visitors move along a step timeline, try working versions of the revamped parts and see the real live screens. Warm paper and emerald look.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400..800&family=Inter:wght@400..800&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+:root{--paper:#F4F0E6;--card:#FFFDF8;--ink:#13201A;--mute:#5F6B63;--em:#0E8A6A;--em2:#0B6B53;--mint:#DCEFE6;--amb:#E0881E;--red:#C8412F;--line:#E2DACB;--pur:#5B47D6;color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--paper);color:var(--ink);font:16px/1.5 Inter,Arial,sans-serif}
+button,input{font:inherit}button{cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid var(--em);outline-offset:2px}
+.serif{font-family:Fraunces,Georgia,serif}.mono{font-family:'JetBrains Mono',monospace}
+.em{color:var(--em)}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:90;opacity:.35;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
+/* stepper nav (the product's own timeline) */
+#rail{position:fixed;left:0;right:0;top:0;height:76px;z-index:50;display:flex;align-items:center;gap:14px;padding:0 clamp(12px,2vw,32px);background:rgba(244,240,230,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+#rail .brand{font:700 13px 'JetBrains Mono',monospace;color:var(--em2);white-space:nowrap}
+#steps{flex:1;display:flex;align-items:flex-start;overflow:hidden}
+.st{flex:1;display:flex;flex-direction:column;align-items:center;gap:5px;background:none;border:0;padding:0;position:relative;color:var(--mute)}
+.st::before{content:"";position:absolute;top:13px;left:-50%;width:100%;height:2px;background:var(--line);z-index:0}
+.st:first-child::before{display:none}
+.st.done::before,.st.now::before{background:var(--em)}
+.st i{position:relative;z-index:1;width:28px;height:28px;border-radius:14px;border:2px solid var(--line);background:var(--card);display:flex;align-items:center;justify-content:center;font:700 11px 'JetBrains Mono',monospace;font-style:normal;transition:.35s}
+.st.done i{background:var(--em);border-color:var(--em);color:#fff}
+.st.now i{background:var(--amb);border-color:var(--amb);color:#fff;box-shadow:0 0 0 6px rgba(224,136,30,.18)}
+.st span{font-size:11px;font-weight:600;white-space:nowrap}
+.st.now span{color:var(--ink)}
+#ctl{position:fixed;right:clamp(12px,2vw,28px);bottom:clamp(12px,2vw,24px);z-index:50;display:flex;gap:8px;align-items:center}
+#ctl a,#ctl button{height:44px;border-radius:22px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:0 16px;font-weight:700;font-size:14px;text-decoration:none;display:inline-flex;align-items:center;gap:6px;box-shadow:0 8px 24px rgba(19,32,26,.08)}
+#ctl button.r{background:var(--ink);color:#fff;border-color:var(--ink);width:44px;padding:0;justify-content:center}
+#ctl .ct{font:600 13px 'JetBrains Mono',monospace;color:var(--mute);min-width:52px;text-align:center}
+/* track */
+#track{position:fixed;left:0;top:0;height:100%;display:flex;transition:transform 1.1s cubic-bezier(.77,0,.18,1);will-change:transform}
+.sl{width:100vw;height:100vh;flex:none;position:relative;overflow:hidden;padding:clamp(96px,11vh,120px) clamp(18px,4vw,72px) clamp(76px,9vh,96px)}
+.par{transition:transform 1.1s cubic-bezier(.77,0,.18,1)}
+.tag{font:600 clamp(11px,.9vw,14px) 'JetBrains Mono',monospace;color:var(--em2);letter-spacing:.06em;text-transform:uppercase;margin:0}
+h1,h2{font-family:Fraunces,Georgia,serif;font-weight:600;letter-spacing:-.02em;line-height:1.02;margin:.3em 0 0}
+h1{font-size:clamp(40px,6.2vw,112px)}
+h2{font-size:clamp(28px,3.4vw,62px)}
+.lead{font-size:clamp(15px,1.3vw,21px);color:var(--mute);max-width:32em;margin:.9em 0 0}
+.rv{opacity:0;transform:translateY(26px);transition:opacity .8s,transform .9s cubic-bezier(.2,.7,.2,1)}
+.sl.on .rv{opacity:1;transform:none;transition-delay:calc(var(--d,0)*1ms + 350ms)}
+/* decision layout */
+.dec{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.5fr);gap:clamp(20px,3.5vw,72px);height:100%;align-items:center}
+.why{margin-top:clamp(16px,2.4vh,32px);display:flex;flex-direction:column;gap:10px}
+.why div{display:grid;grid-template-columns:94px 1fr;gap:12px;padding:12px 0;border-top:1px solid var(--line);font-size:clamp(14px,1.05vw,17px)}
+.why b{font:600 11px 'JetBrains Mono',monospace;color:var(--em2);letter-spacing:.08em;padding-top:3px}
+.stage{position:relative;height:100%;max-height:760px;display:flex;align-items:center;justify-content:center}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:22px;box-shadow:0 30px 80px -30px rgba(19,32,26,.35);padding:clamp(16px,2vw,32px);width:100%}
+.hint{font:600 12px 'JetBrains Mono',monospace;color:var(--amb);margin:0 0 12px}
+.btn{border:0;border-radius:10px;background:var(--pur);color:#fff;font-weight:700;padding:10px 18px;font-size:14px}
+.btn:disabled{background:#C9C2EE;cursor:not-allowed}
+.btn.g{background:var(--em)}
+/* cover */
+#vault{position:absolute;inset:0;width:100%;height:100%}
+.cov{position:relative;z-index:2;max-width:min(52vw,900px);height:100%;display:flex;flex-direction:column;justify-content:center}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:clamp(18px,3vh,34px)}
+.chips span{font-size:13px;font-weight:600;padding:7px 14px;border-radius:999px;background:var(--card);border:1px solid var(--line)}
+.chips span.live{background:var(--em);color:#fff;border-color:var(--em)}
+.chips span.live::before{content:"";display:inline-block;width:8px;height:8px;border-radius:4px;background:#9FF0CF;margin-right:8px;animation:blink 1.4s infinite}
+@keyframes blink{50%{opacity:.2}}
+/* what it is */
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(12px,2vw,32px);margin-top:clamp(18px,3vh,36px)}
+.shot{border-radius:16px;overflow:hidden;border:1px solid var(--line);box-shadow:0 30px 70px -30px rgba(19,32,26,.4);background:#fff;transform-style:preserve-3d;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.shot img{display:block;width:100%;height:auto}
+.cap{font:600 12px 'JetBrains Mono',monospace;color:var(--mute);margin-top:10px}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:clamp(14px,2.4vh,28px)}
+.facts div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 16px;font-size:14px}
+.facts b{display:block;font:600 11px 'JetBrains Mono',monospace;color:var(--em2);letter-spacing:.06em;margin-bottom:4px}
+/* triage */
+#tri{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;width:100%}
+.tile{aspect-ratio:4/3;border-radius:12px;border:1px solid var(--line);background:var(--card);padding:10px;display:flex;flex-direction:column;justify-content:space-between;font-size:clamp(10px,.8vw,13px);font-weight:600;transition:background .5s,color .5s,transform .5s,border-color .5s;transform:scale(.9);opacity:.4}
+.tile i{font:600 11px 'JetBrains Mono',monospace;font-style:normal;opacity:.7}
+.tile.r{background:var(--em);color:#fff;border-color:var(--em);transform:none;opacity:1}
+.tile.k{background:repeating-linear-gradient(-45deg,#EFE8DA 0 8px,#F7F2E7 8px 16px);transform:none;opacity:1}
+.legend{display:flex;gap:16px;margin-top:16px;font-size:14px;font-weight:600}
+.legend span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:8px;vertical-align:-1px;background:var(--em)}
+.legend span.k::before{background:repeating-linear-gradient(-45deg,#E2D8C4 0 3px,#F7F2E7 3px 6px);border:1px solid var(--line)}
+/* timeline demo */
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:12px;padding:4px;background:#F8F4EA;gap:4px;flex-wrap:wrap}
+.seg button{border:0;background:none;border-radius:9px;padding:8px 14px;font-weight:700;font-size:13px;color:var(--mute)}
+.seg button.on{background:var(--ink);color:#fff}
+#tl{display:flex;margin:26px 0 6px;overflow-x:auto;padding-bottom:6px}
+#tl .s{flex:1;min-width:64px;display:flex;flex-direction:column;align-items:center;gap:8px;position:relative;cursor:pointer;background:none;border:0;padding:0}
+#tl .s::before{content:"";position:absolute;top:17px;left:-50%;width:100%;height:3px;background:var(--line)}
+#tl .s:first-child::before{display:none}
+#tl .s.d::before,#tl .s.c::before{background:var(--em)}
+#tl .s i{width:36px;height:36px;border-radius:18px;border:2px solid #D9D3EE;background:#fff;display:flex;align-items:center;justify-content:center;position:relative;z-index:1;font-style:normal;font-weight:700;font-size:13px;color:#9A94B8;transition:.3s}
+#tl .s.d i{background:#16A34A;border-color:#16A34A;color:#fff}
+#tl .s.c i{background:#F59E0B;border-color:#F59E0B;color:#fff;box-shadow:0 0 0 6px rgba(245,158,11,.2)}
+#tl .s span{font-size:11px;font-weight:600;text-align:center;line-height:1.2;color:var(--mute);max-width:84px}
+#tl .s.shake i{animation:sh .4s}
+@keyframes sh{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.tlmsg{min-height:24px;font-size:13px;font-weight:600}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+/* status cards */
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:16px}
+.kc{border-radius:14px;padding:14px;border:1.5px solid;display:flex;flex-direction:column;gap:10px;transition:background .4s,border-color .4s;min-height:178px}
+.kc .h{display:flex;gap:10px;align-items:center}
+.kc .n{font-weight:700;font-size:14px}.kc .p{font-size:11.5px;color:var(--mute)}
+.kc .lab{font-size:12px;font-weight:700}
+.kc button{margin-top:auto;border:0;border-radius:9px;height:36px;font-weight:700;color:#fff;font-size:13px}
+.ring{width:42px;height:42px;flex:none}
+.spin{animation:spin 1s linear infinite;transform-origin:21px 21px}
+@keyframes spin{to{transform:rotate(360deg)}}
+.partners{display:flex;gap:8px;flex-wrap:wrap}
+.partners span{font:600 12px 'JetBrains Mono',monospace;padding:6px 10px;border-radius:8px;background:#F1ECE1;color:var(--mute)}
+/* consent */
+.doc{height:clamp(200px,32vh,330px);overflow:auto;background:#5A566E;border-radius:12px;padding:18px}
+.doc .pg{background:#fff;border-radius:4px;padding:22px 26px;font-size:13px;line-height:1.7;color:#333;max-width:560px;margin:0 auto}
+.doc h4{margin:0 0 4px;font-size:13px}
+.doc p{margin:0 0 12px;color:#555}
+.bar{height:6px;border-radius:3px;background:#EEE7D8;margin:14px 0 10px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--amb);transition:width .2s}
+.ag{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.ag label{display:flex;gap:10px;align-items:center;font-weight:600;font-size:14px}
+/* details */
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,1.6vw,24px);margin-top:clamp(18px,3vh,36px);align-items:stretch}
+.mini{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:10px}
+.mini h3{margin:0;font-family:Fraunces,Georgia,serif;font-size:clamp(18px,1.5vw,24px);font-weight:600}
+.mini p.s{margin:0;font-size:13.5px;color:var(--mute)}
+.fld{display:flex;flex-direction:column;gap:4px;font-size:12px;font-weight:700;color:#3A3653}
+.fld input{height:40px;border:1.5px solid #D9D5EF;border-radius:9px;padding:0 12px;font-size:15px;color:var(--ink);background:#fff;width:100%}
+.fld input[readonly]{background:#F4F2FA;color:#5A5570}
+.otp{display:flex;gap:6px}
+.otp input{width:38px;height:44px;text-align:center;font-weight:700;font-size:17px;border:1.5px solid #C7C2E8;border-radius:9px}
+.ok{color:#15803D;font-weight:700;font-size:13px}.bad{color:var(--red);font-weight:700;font-size:13px}
+.pills{display:flex;gap:6px;flex-wrap:wrap}
+.pills button{border:1.5px solid #C7C2E8;background:#fff;color:var(--pur);border-radius:8px;padding:6px 10px;font-weight:700;font-size:12px}
+.pills button.on{background:var(--pur);color:#fff;border-color:var(--pur)}
+/* pledge */
+.boxes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:14px}
+.pb{border-radius:14px;border:1.5px solid;padding:14px;display:flex;flex-direction:column;gap:8px;min-height:160px;transition:.4s}
+.pb .t{display:flex;gap:10px;align-items:center;font-weight:800}
+.pb small{display:block;font-weight:700;font-size:11.5px}
+.pb .ln{height:8px;border-radius:4px;background:rgba(0,0,0,.06)}
+.pb button{margin-top:auto;border:0;border-radius:9px;height:36px;font-weight:700;color:#fff}
+.fetch{margin-top:14px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:14px;border-radius:14px;background:#F8F4EA;border:1px dashed var(--line)}
+.elig{font-family:Fraunces,Georgia,serif;font-size:clamp(26px,2.4vw,40px);font-weight:700;color:var(--em2)}
+/* gallery */
+#gal{position:relative;height:100%;perspective:2200px}
+#gal .g{position:absolute;left:50%;top:50%;width:min(62vw,1100px);border-radius:16px;overflow:hidden;border:1px solid var(--line);box-shadow:0 40px 90px -30px rgba(19,32,26,.5);background:#fff;transition:transform .9s cubic-bezier(.2,.7,.2,1),opacity .6s,filter .6s;cursor:pointer}
+#gal .g img{display:block;width:100%}
+#gnav{position:absolute;left:50%;bottom:-4px;transform:translateX(-50%);display:flex;gap:8px;z-index:20}
+#gnav button{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:8px 16px;font-weight:700;font-size:13px}
+#gnav button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+/* close */
+.ledger{width:100%;border-collapse:collapse;font-size:clamp(14px,1.1vw,18px);margin-top:16px}
+.ledger td{padding:14px 0;border-top:1px solid var(--line);vertical-align:top}
+.ledger td:first-child{width:46%;color:var(--mute)}
+.ledger td:last-child{font-weight:700}
+.ledger .me{color:var(--em2)}
+#qa{display:flex;flex-direction:column;gap:10px}
+#qa button{text-align:left;border:1px solid var(--line);background:var(--card);border-radius:14px;padding:14px 18px;font-weight:700;font-size:clamp(14px,1.1vw,18px);display:flex;justify-content:space-between;gap:12px}
+#qa button i{font-style:normal;color:var(--em)}
+#qa p{margin:0;max-height:0;overflow:hidden;transition:max-height .4s,padding .4s;padding:0 18px;color:var(--mute);font-size:clamp(13px,1vw,16px)}
+#qa p.open{max-height:180px;padding:6px 18px 8px}
+@media(max-width:900px){.dec{grid-template-columns:1fr;align-content:start;overflow:auto}.stage{height:auto}.cov{max-width:none}.cards,.boxes,.three{grid-template-columns:1fr}#tri{grid-template-columns:repeat(4,minmax(0,1fr))}.st span{display:none}.facts{grid-template-columns:1fr}.duo{grid-template-columns:1fr}#gal .g{width:88vw}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<header id="rail"><span class="brand">DIGITAL LAS</span><nav id="steps" aria-label="Slides"></nav></header>
+
+<main id="track">
+
+<section class="sl" data-name="Cover" aria-label="Cover">
+<canvas id="vault"></canvas>
+<div class="cov">
+<p class="tag rv">Case study · EBIXCash · Fintech lending</p>
+<h1 class="rv" style="--d:100">Borrow against your shares. <span class="em">Without selling them.</span></h1>
+<p class="lead rv" style="--d:250">Digital LAS lets investors take a loan against the shares and mutual funds they hold. I revamped the whole journey, from login to e-sign.</p>
+<div class="chips rv" style="--d:400"><span class="live">Live in production</span><span>17 screens</span><span>Web</span><span>Aditya Dahake · Product designer</span></div>
+</div>
+</section>
+
+<section class="sl" data-name="The product" aria-label="What the product is">
+<p class="tag rv">What it is</p>
+<h2 class="rv" style="--d:80">A loan in about 15 minutes, <span class="em">fully online.</span></h2>
+<div class="facts rv" style="--d:180"><div><b>WHO USES IT</b>Investors, alone or with joint holders</div><div><b>WHAT THEY PLEDGE</b>Shares, mutual funds, bonds</div><div><b>WHO IT TALKS TO</b>Digio, NSDL, CDSL, MF Central, the credit bureau</div></div>
+<div class="duo rv" style="--d:300"><div><div class="shot tilt"><img src="img/login.jpg" alt="Live LAS login screen"></div><p class="cap">Live · one login screen</p></div><div><div class="shot tilt"><img src="img/product.jpg" alt="Live LAS product selection screen"></div><p class="cap">Live · every loan type explained before any form</p></div></div>
+</section>
+
+<section class="sl" data-name="What to fix" aria-label="Decision 1, what to redesign">
+<div class="dec">
+<div><p class="tag rv">Decision 1 · start with a map</p><h2 class="rv" style="--d:80">17 screens. <span class="em">I sorted them before drawing anything.</span></h2>
+<div class="why rv" style="--d:200"><div><b>GIVEN</b><span>A 28-page brief for a product already live. The APIs could not change.</span></div><div><b>MY CALL</b><span>Redesign the 14 screens people struggled with. Leave 3 alone.</span></div><div><b>TRADE-OFF</b><span>A little less uniform, a lot less risk to a live product.</span></div></div></div>
+<div class="stage"><div class="panel rv" style="--d:300"><p class="hint">Watch the sort, or tap a tile</p><div id="tri"></div><div class="legend"><span>14 redesigned</span><span class="k">3 left as they were</span></div></div></div>
+</div>
+</section>
+
+<section class="sl" data-name="The journey" aria-label="Decision 2, one timeline">
+<div class="dec">
+<div><p class="tag rv">Decision 2 · one journey, many loans</p><h2 class="rv" style="--d:80">The product decides the steps. <span class="em">The screen never hard-codes them.</span></h2>
+<div class="why rv" style="--d:200"><div><b>BEFORE</b><span>People lost track of where they were in a long loan form.</span></div><div><b>MY CALL</b><span>One timeline: green done, orange now, locked ahead. A new step is a setting, not a redesign.</span></div><div><b>TRY IT</b><span>Switch the loan type, then tap a locked step.</span></div></div></div>
+<div class="stage"><div class="panel rv" style="--d:300">
+<div class="row"><div class="seg" id="prod"><button class="on" data-p="d">Against DEMAT shares · 11 steps</button><button data-p="m">Against mutual funds · 9 steps</button></div></div>
+<div id="tl"></div><p class="tlmsg" id="tlmsg"></p>
+<div class="row"><button class="btn g" id="tlnext">Complete this step</button><button class="btn" style="background:#fff;color:var(--ink);border:1px solid var(--line)" id="tlreset">Start again</button></div>
+</div></div>
+</div>
+</section>
+
+<section class="sl" data-name="Partners" aria-label="Decision 3, one status for outside partners">
+<div class="dec">
+<div><p class="tag rv">Decision 3 · the waiting game</p><h2 class="rv" style="--d:80">Every outside check shows <span class="em">where it is. Never a mystery spinner.</span></h2>
+<div class="why rv" style="--d:200"><div><b>PROBLEM</b><span>KYC, pledge, mandate and video KYC all wait on partners that can be slow or fail.</span></div><div><b>MY CALL</b><span>One status card for every partner: pending, in progress, done, or retry.</span></div><div><b>TRY IT</b><span>Fetch KYC for all three holders. One will fail the first time.</span></div></div></div>
+<div class="stage"><div class="panel rv" style="--d:300"><div class="row" style="justify-content:space-between"><div class="partners"><span>Digio</span><span>NSDL</span><span>CDSL</span><span>MF Central</span><span>Credit bureau</span></div><span class="ok" id="kcount">0 of 3 done</span></div><div class="cards" id="kyc"></div></div></div>
+</div>
+</section>
+
+<section class="sl" data-name="Pledge" aria-label="Decision 4, pledge across depositories">
+<div class="dec">
+<div><p class="tag rv">Decision 4 · the pledge</p><h2 class="rv" style="--d:80">One screen for every depository. <span class="em">Each box works on its own.</span></h2>
+<div class="why rv" style="--d:200"><div><b>BEFORE</b><span>Shares and mutual funds sat in different places, with different pledge steps.</span></div><div><b>MY CALL</b><span>Add a box per depository. Each processes alone and locks when done. Fetch unlocks only when all are done.</span></div><div><b>TRY IT</b><span>Process all three boxes, then fetch.</span></div></div></div>
+<div class="stage"><div class="panel rv" style="--d:300"><div class="boxes" id="boxes"></div><div class="fetch"><div><b>Fetch pledged securities</b><div class="p" style="font-size:13px;color:var(--mute)" id="fmsg">Finish every box first.</div></div><button class="btn" id="fetch" disabled>Fetch</button></div></div></div>
+</div>
+</section>
+
+<section class="sl" data-name="Consent" aria-label="Decision 5, friction on purpose">
+<div class="dec">
+<div><p class="tag rv">Decision 5 · friction on purpose</p><h2 class="rv" style="--d:80">The one place I made it <span class="em">slower.</span></h2>
+<div class="why rv" style="--d:200"><div><b>WHY</b><span>This loan puts the borrower's own investments on the line. Agreeing without reading is the mistake to prevent.</span></div><div><b>MY CALL</b><span>The consent box stays locked until the terms are scrolled to the end.</span></div><div><b>TRY IT</b><span>Scroll the terms.</span></div></div></div>
+<div class="stage"><div class="panel rv" style="--d:300"><div class="doc" id="doc"><div class="pg"><p style="text-align:center;font-weight:700;margin-bottom:18px">Terms and conditions · sample</p>
+<h4>1. Eligibility</h4><p>Indian resident aged 21 to 65 with acceptable securities.</p><h4>2. Sanction</h4><p>At the lender's discretion after valuation and KYC.</p><h4>3. Pledge and lien</h4><p>You authorise marking a pledge or lien on the collateral.</p><h4>4. Charges</h4><p>As per the fees schedule and key fact statement.</p><h4>5. Contact</h4><p>You authorise contact by phone, email or SMS.</p><h4>6. Data</h4><p>Processed as per applicable law and the privacy policy.</p><h4>7. Liability</h4><p>False information may lead to rejection.</p><h4>8. Acceptance</h4><p>Ticking the box means you agree to these terms.</p><p style="text-align:center;color:#aaa">End of document</p></div></div>
+<div class="bar"><i id="cbar"></i></div>
+<div class="ag"><label id="clab" style="color:#aaa"><input type="checkbox" id="cbox" disabled> I have read and agree to the terms</label><button class="btn" id="cgo" disabled>Agree and continue</button></div></div></div>
+</div>
+</section>
+
+<section class="sl" data-name="Small things" aria-label="Small details that remove retyping">
+<p class="tag rv">The small things, all over the journey</p>
+<h2 class="rv" style="--d:80">Nobody types the same thing <span class="em">twice.</span></h2>
+<div class="three">
+<div class="mini rv" style="--d:200"><h3>Four logins became one</h3><p class="s">Verify right where you type. Try 123456.</p>
+<div class="fld">Mobile number<div class="row" style="flex-wrap:nowrap"><input id="mob" inputmode="numeric" maxlength="10" placeholder="10-digit mobile" value="9820011234"><button class="btn" id="mv">Verify</button></div></div>
+<div id="otpw" hidden><div class="otp" id="otp"></div><p id="omsg" class="s" style="margin:6px 0 0;font-size:12px;color:var(--mute)">Valid for 2:00</p></div></div>
+<div class="mini rv" style="--d:320"><h3>Upload once, use many times</h3><p class="s">One bank statement can prove identity and address.</p>
+<div class="pills" id="purp"><button class="on">Identity</button><button class="on">Address</button><button>Bank</button></div>
+<div class="shot" style="margin-top:4px"><img src="img/upload.jpg" alt="Live document upload screen"></div></div>
+<div class="mini rv" style="--d:440"><h3>Type the IFSC, skip the rest</h3><p class="s">Bank and branch fill themselves. Try HDFC0001234.</p>
+<div class="fld">IFSC code<input id="ifsc" maxlength="11" placeholder="HDFC0001234"></div>
+<div class="fld">Bank<input id="bank" readonly placeholder="Fills itself"></div><div class="fld">Branch<input id="branch" readonly placeholder="Fills itself"></div></div>
+</div>
+</section>
+
+<section class="sl" data-name="Live screens" aria-label="The live screens">
+<div style="display:flex;flex-direction:column;height:100%">
+<div><p class="tag rv">Live in production</p><h2 class="rv" style="--d:80">The real screens. <span class="em">Tap to flip through.</span></h2></div>
+<div style="flex:1;position:relative;margin-top:12px" class="rv" style2=""><div id="gal"></div><div id="gnav"></div></div>
+</div>
+</section>
+
+<section class="sl" data-name="Who did what" aria-label="Who did what and questions">
+<div class="dec" style="grid-template-columns:minmax(0,1fr) minmax(0,1fr)">
+<div><p class="tag rv">Who did what</p><h2 class="rv" style="--d:80">The brief was given. <span class="em">The experience was mine.</span></h2>
+<table class="ledger rv" style="--d:200"><tr><td>The 28-page brief</td><td>The product team</td></tr><tr><td>APIs and partner integrations</td><td>Engineering, unchanged</td></tr><tr><td>Every screen's UI and UX, all 17 mapped</td><td class="me">Me</td></tr><tr><td>A clickable prototype of the whole journey, agreed before code</td><td class="me">Me</td></tr></table>
+<p class="rv" style="--d:300;margin-top:20px;font-size:15px">More work and contact: <b>adityadahake.com</b></p></div>
+<div><p class="tag rv" style="--d:250">Ask me</p><div id="qa" class="rv" style="--d:350;margin-top:14px"></div></div>
+</div>
+</section>
+
+</main>
+<div id="ctl"><a href="/" target="_top" id="home">← Home</a><button class="r" id="prev" aria-label="Previous slide">←</button><span class="ct" id="ct">1 / 10</span><button class="r" id="next" aria-label="Next slide">→</button><a href="Loan-Against-Securities-case-study.pdf" download="Aditya-Dahake-LAS-case-study.pdf">↓ PDF</a></div>
+
+<script>
+{
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const S=[...document.querySelectorAll('.sl')],N=S.length,track=document.getElementById('track'),steps=document.getElementById('steps');
+steps.innerHTML=S.map((s,i)=>`<button class="st" aria-label="${s.dataset.name}"><i>${i+1}</i><span>${s.dataset.name}</span></button>`).join('');
+const SB=[...steps.children];let cur=-1,lock=0;const hooks={};
+function go(i){if(i<0||i>=N||i===cur)return;const p=cur;cur=i;lock=Date.now();
+track.style.transform=`translateX(${-i*100}vw)`;S.forEach((s,k)=>s.classList.toggle('on',k===i));
+S.forEach((s,k)=>s.querySelectorAll('.par').forEach(e=>e.style.transform=`translateX(${(k-i)*18}vw)`));
+SB.forEach((b,k)=>{b.classList.toggle('done',k<i);b.classList.toggle('now',k===i);b.querySelector('i').textContent=k<i?'✓':k+1});
+document.getElementById('ct').textContent=(i+1)+' / '+N;try{history.replaceState(null,'','#'+(i+1))}catch(e){}
+if(p>=0)hooks[p]?.leave?.();setTimeout(()=>hooks[i]?.enter?.(),RM?0:500)}
+SB.forEach((b,i)=>b.onclick=()=>go(i));
+document.getElementById('prev').onclick=()=>go(cur-1);document.getElementById('next').onclick=()=>go(cur+1);
+addEventListener('keydown',e=>{if(e.target.closest('input'))return;if(['ArrowRight','PageDown'].includes(e.key)||(e.key===' '&&!e.shiftKey)){e.preventDefault();go(cur+1)}else if(['ArrowLeft','PageUp'].includes(e.key)||(e.key===' '&&e.shiftKey)){e.preventDefault();go(cur-1)}else if(e.key==='Escape'){try{window.top.location.href='/'}catch(_){}}});
+let wacc=0,wt0=0;addEventListener('wheel',e=>{if(e.target.closest('.doc'))return;e.preventDefault();const now=Date.now();if(now-lock<1200){wacc=0;return}if(now-wt0>300)wacc=0;wt0=now;wacc+=Math.abs(e.deltaY)>Math.abs(e.deltaX)?e.deltaY:e.deltaX;if(Math.abs(wacc)>50){go(cur+(wacc>0?1:-1));wacc=0}},{passive:false});
+let tx=null;addEventListener('touchstart',e=>{tx=e.target.closest('.doc,input')?null:e.touches[0].clientX},{passive:true});addEventListener('touchend',e=>{if(tx===null)return;const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>60)go(cur+(d<0?1:-1));tx=null});
+addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;document.querySelectorAll('.sl.on .tilt').forEach(t=>{const r=t.getBoundingClientRect();const x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;t.style.transform=Math.abs(x)<.8&&Math.abs(y)<.8?`perspective(1400px) rotateY(${x*8}deg) rotateX(${-y*7}deg)`:''})});
+addEventListener('resize',()=>{track.style.transition='none';track.style.transform=`translateX(${-cur*100}vw)`;requestAnimationFrame(()=>track.style.transition='')});
+
+/* cover: holdings fly into a vault and stay invested */
+const cv=document.getElementById('vault'),cx=cv.getContext('2d');let W,H,raf=0,t0=0;
+const HOLD=[['Reliance','Equity'],['TCS','Equity'],['HDFC Bank','Equity'],['SBI Bluechip','Mutual fund'],['NHAI Bond','Bond'],['Infosys','Equity'],['Parag Parikh Flexi','Mutual fund'],['ICICI Bank','Equity']];
+function rs(){const d=Math.min(devicePixelRatio||1,2),r=cv.getBoundingClientRect();W=r.width;H=r.height;cv.width=W*d;cv.height=H*d;cx.setTransform(d,0,0,d,0,0)}
+function rr(x,y,w,h,r){cx.beginPath();cx.moveTo(x+r,y);cx.arcTo(x+w,y,x+w,y+h,r);cx.arcTo(x+w,y+h,x,y+h,r);cx.arcTo(x,y+h,x,y,r);cx.arcTo(x,y,x+w,y,r);cx.closePath()}
+const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+function frame(ts){if(!t0)t0=ts;const t=(ts-t0)/1000;cx.clearRect(0,0,W,H);
+const narrow=W<900,space=narrow?W:W*.46,vx=narrow?W*.5:W-space/2-10,vy=narrow?H*.78:H*.52,tw=Math.max(118,Math.min(150,space*.2)),vr=Math.min(H*.16,space*.15),k0=Math.min(1,(space/2-tw/2-14)/(vr*2.4));
+// orbit rings
+for(let k=0;k<3;k++){cx.strokeStyle=`rgba(14,138,106,${.12-k*.03})`;cx.lineWidth=1.5;cx.beginPath();cx.ellipse(vx,vy,vr*(1.5+k*.45)*k0,vr*(.75+k*.25),-.15,0,7);cx.stroke()}
+// vault body
+const pulse=1+Math.sin(t*2)*.01;cx.save();cx.translate(vx,vy);cx.scale(pulse,pulse);
+const g=cx.createLinearGradient(-vr,-vr,vr,vr);g.addColorStop(0,'#13201A');g.addColorStop(1,'#0B6B53');cx.fillStyle=g;rr(-vr*.8,-vr*.55,vr*1.6,vr*1.3,vr*.22);cx.fill();
+const lock=Math.min(1,Math.max(0,(t-HOLD.length*.55-.6)/.6)),sh=(1-ease(lock))*vr*.28;
+cx.strokeStyle='#13201A';cx.lineWidth=vr*.14;cx.lineCap='round';cx.beginPath();cx.arc(0,-vr*.55-sh,vr*.42,Math.PI,0);cx.stroke();
+cx.fillStyle='#9FF0CF';cx.beginPath();cx.arc(0,vr*.05,vr*.12,0,7);cx.fill();cx.fillRect(-vr*.04,vr*.08,vr*.08,vr*.24);
+cx.restore();
+// tiles
+HOLD.forEach((h,i)=>{const st=.4+i*.55,p=Math.min(1,Math.max(0,(t-st)/1.4));if(p<=0)return;const e=ease(p);
+const a=i/HOLD.length*Math.PI*2+1.2,sx=vx+Math.cos(a)*W*.55,sy=vy+Math.sin(a)*H*.7;
+const ox=vx+Math.cos(a+t*.25)*vr*(1.5+(i%3)*.45)*k0,oy=vy+Math.sin(a+t*.25)*vr*(.75+(i%3)*.25);
+const x=sx+(ox-sx)*e,y=sy+(oy-sy)*e,w=tw,hh=40;
+cx.globalAlpha=Math.min(1,p*2);cx.fillStyle='#FFFDF8';cx.strokeStyle='#E2DACB';cx.lineWidth=1;rr(x-w/2,y-hh/2,w,hh,10);cx.fill();cx.stroke();
+cx.fillStyle=h[1]==='Equity'?'#5B47D6':h[1]==='Bond'?'#E0881E':'#0E8A6A';cx.beginPath();cx.arc(x-w/2+16,y,5,0,7);cx.fill();
+cx.fillStyle='#13201A';cx.font='600 12px Inter, Arial';cx.textBaseline='middle';cx.fillText(h[0],x-w/2+28,y-6);cx.fillStyle='#5F6B63';cx.font='500 10px Inter, Arial';cx.fillText(h[1]+' · pledged',x-w/2+28,y+8);cx.globalAlpha=1});
+if(lock>0){cx.globalAlpha=lock;cx.fillStyle='#0B6B53';cx.font='600 14px JetBrains Mono, monospace';cx.textAlign='center';cx.fillText('PLEDGED · STILL INVESTED',vx,vy+vr*1.55);cx.textAlign='left';cx.globalAlpha=1}
+raf=requestAnimationFrame(frame)}
+hooks[0]={enter(){rs();t0=0;cancelAnimationFrame(raf);if(RM){t0=performance.now()-20000}raf=requestAnimationFrame(frame)},leave(){cancelAnimationFrame(raf)}};
+addEventListener('resize',()=>{if(cur===0)rs()});
+
+/* triage */
+const SCR=['Login and OTP','Runs in the background','Product and terms','Step timeline','Portfolio eligibility','Loan details','KYC fetch','Documents','Credit score','Applicant details','Securities pledge','Bank details','E-mandate','Video KYC','Summary and e-sign','Runs in the background','Loan dashboard'];
+// from the brief's S1 to S17; S2 and S16 run in the background, S6 only needed an order check
+const KEEP=new Set([1,5,15]);const tri=document.getElementById('tri');
+tri.innerHTML=SCR.map((n,i)=>`<button class="tile" data-i="${i}" title="${n}"><i>S${i+1}</i>${n}</button>`).join('')+`<div class="tile r" style="visibility:hidden"></div>`;
+const tiles=[...tri.querySelectorAll('button')];let tt=[];
+function sort(){tt.forEach(clearTimeout);tiles.forEach(t=>t.className='tile');tiles.forEach((t,i)=>tt.push(setTimeout(()=>t.classList.add(KEEP.has(i)?'k':'r'),RM?0:150+i*110)))}
+tiles.forEach(t=>t.onclick=()=>{t.classList.toggle('r');t.classList.toggle('k')});
+hooks[2]={enter:sort,leave:()=>tt.forEach(clearTimeout)};
+
+/* timeline */
+const PR={d:['Portfolio eligibility','Loan details','KYC fetch','Documents','Credit score','Applicants','Securities pledge','Bank details','E-mandate','Video KYC','Summary & e-sign'],m:['Portfolio eligibility','Loan details','KYC fetch','Documents','Applicants','Securities pledge','Bank details','E-mandate','Summary & e-sign']};
+let pk='d',ci=0;const tl=document.getElementById('tl'),tm=document.getElementById('tlmsg');
+function drawTL(){const L=PR[pk];tl.innerHTML=L.map((n,i)=>`<button class="s ${i<ci?'d':i===ci?'c':''}"><i>${i<ci?'✓':i===ci?i+1:'🔒'}</i><span>${n}</span></button>`).join('');
+[...tl.children].forEach((b,i)=>b.onclick=()=>{if(i>ci){b.classList.remove('shake');void b.offsetWidth;b.classList.add('shake');tm.innerHTML='<span class="bad">Finish the current step first.</span>'}else{tm.innerHTML=i<ci?`<span class="ok">✓ ${L[i]} is done. You can go back to it.</span>`:`You are on ${L[i]}.`}});
+document.getElementById('tlnext').disabled=ci>=L.length;if(ci>=L.length)tm.innerHTML='<span class="ok">✓ All steps done. Ready to disburse.</span>'}
+document.querySelectorAll('#prod button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#prod button').forEach(x=>x.classList.toggle('on',x===b));pk=b.dataset.p;ci=Math.min(ci,PR[pk].length-1);tm.textContent=`Same code, ${PR[pk].length} steps. Video KYC and credit score drop out for this product.`;drawTL()});
+document.getElementById('tlnext').onclick=()=>{ci++;tm.textContent='';drawTL()};document.getElementById('tlreset').onclick=()=>{ci=0;tm.textContent='';drawTL()};
+let tla=[];hooks[3]={enter(){ci=0;drawTL();if(RM)return;[1,2].forEach((k,j)=>tla.push(setTimeout(()=>{ci=k;drawTL()},700+j*700)))},leave:()=>tla.forEach(clearTimeout)};
+
+/* status ring */
+const STA={p:['Pending','#B4741A','#F59E0B','#FEF6E7'],s:['In progress','#0284C7','#0EA5E9','#EAF6FF'],c:['Completed','#15803D','#16A34A','#F0FDF4'],f:['Failed','#DC2626','#DC2626','#FBEBEB']};
+function ring(s){const c=STA[s][2];const arc=s==='s'?'<circle class="spin" cx="21" cy="21" r="18" fill="none" stroke="'+c+'" stroke-width="4" stroke-dasharray="34 120" stroke-linecap="round"/>':'<circle cx="21" cy="21" r="18" fill="none" stroke="'+c+'" stroke-width="4"/>';
+const ic=s==='c'?'<path d="M14 21.5l5 5 9-10" stroke="#16A34A" stroke-width="3" fill="none" stroke-linecap="round"/>':s==='f'?'<path d="M15 15l12 12M27 15L15 27" stroke="#DC2626" stroke-width="3" stroke-linecap="round"/>':s==='p'?'<path d="M21 14v8l4 3" stroke="#F59E0B" stroke-width="2.5" fill="none" stroke-linecap="round"/>':'';
+return `<svg class="ring" viewBox="0 0 42 42"><circle cx="21" cy="21" r="18" fill="none" stroke="${c}33" stroke-width="4"/>${arc}${ic}</svg>`}
+
+/* KYC */
+const APP=[['Summit Sharma','Primary holder'],['Priya Sharma','Joint holder'],['Rahul Sharma','Joint holder']];let ks=['p','p','p'],katt=[0,0,0],kt=[];
+const kyc=document.getElementById('kyc');
+function drawK(){kyc.innerHTML=APP.map((a,i)=>{const s=STA[ks[i]];return `<div class="kc" style="background:${s[3]};border-color:${s[2]}55"><div class="h">${ring(ks[i])}<div><div class="n">${a[0]}</div><div class="p">${a[1]}</div></div></div><div class="lab" style="color:${s[1]}">● ${s[0]}</div>${ks[i]==='c'?'<div class="ok" style="margin-top:auto">✓ Documents fetched</div>':`<button style="background:${ks[i]==='s'?'#9DB4C9':ks[i]==='f'?'#DC2626':'#5B47D6'}" ${ks[i]==='s'?'disabled':''} data-i="${i}">${ks[i]==='s'?'⟳ Waiting for Digio…':ks[i]==='f'?'Retry KYC':'Get KYC documents'}</button>`}</div>`}).join('');
+kyc.querySelectorAll('button').forEach(b=>b.onclick=()=>runK(+b.dataset.i));document.getElementById('kcount').textContent=ks.filter(x=>x==='c').length+' of 3 done'}
+function runK(i){if(ks[i]==='s'||ks[i]==='c')return;ks[i]='s';katt[i]++;drawK();kt.push(setTimeout(()=>{ks[i]=(i===2&&katt[i]===1)?'f':'c';drawK()},1600+i*300))}
+hooks[4]={enter(){ks=['p','p','p'];katt=[0,0,0];drawK();if(!RM)kt.push(setTimeout(()=>runK(0),900))},leave:()=>kt.forEach(clearTimeout)};
+
+/* pledge */
+const BX=[['NSDL','Shares · DP ID and client ID'],['CDSL','Shares · DP ID and client ID'],['MF Central','Mutual funds · folio lien']];let bs=['p','p','p'],batt=[0,0,0],bt=[];
+const boxes=document.getElementById('boxes'),fb=document.getElementById('fetch'),fm=document.getElementById('fmsg');
+function drawB(){boxes.innerHTML=BX.map((b,i)=>{const s=STA[bs[i]];return `<div class="pb" style="background:${s[3]};border-color:${s[2]}55"><div class="t">${ring(bs[i])}<div>${b[0]}<small style="color:${s[1]}">${s[0]}</small></div></div><div style="font-size:12px;color:var(--mute)">${b[1]}</div><div class="ln"></div>${bs[i]==='c'?'<div class="ok" style="margin-top:auto">✓ Locked · completed</div>':`<button data-i="${i}" ${bs[i]==='s'?'disabled':''} style="background:${bs[i]==='s'?'#9DB4C9':bs[i]==='f'?'#DC2626':'#5B47D6'}">${bs[i]==='s'?'⟳ Processing…':bs[i]==='f'?'Retry':'Process'}</button>`}</div>`}).join('');
+boxes.querySelectorAll('button').forEach(b=>b.onclick=()=>runB(+b.dataset.i));const all=bs.every(x=>x==='c');fb.disabled=!all;if(!all){fm.textContent=`${bs.filter(x=>x==='c').length} of 3 boxes done. Finish every box first.`}}
+function runB(i){if(bs[i]==='s'||bs[i]==='c')return;bs[i]='s';batt[i]++;drawB();bt.push(setTimeout(()=>{bs[i]=(i===1&&batt[i]===1)?'f':'c';drawB()},1400+i*250))}
+fb.onclick=()=>{fm.innerHTML='Securities fetched from all three. <span class="ok">Final eligibility worked out from the pledged value.</span>';fb.disabled=true};
+hooks[5]={enter(){bs=['p','p','p'];batt=[0,0,0];drawB();if(!RM){bt.push(setTimeout(()=>runB(0),900));bt.push(setTimeout(()=>runB(2),1300))}},leave:()=>bt.forEach(clearTimeout)};
+
+/* consent */
+const doc=document.getElementById('doc'),cbar=document.getElementById('cbar'),cbox=document.getElementById('cbox'),cgo=document.getElementById('cgo'),clab=document.getElementById('clab');
+doc.addEventListener('scroll',()=>{const p=doc.scrollTop/(doc.scrollHeight-doc.clientHeight);cbar.style.width=Math.min(100,p*100)+'%';if(p>.97){cbox.disabled=false;clab.style.color='var(--ink)';cbar.style.background='var(--em)'}});
+cbox.onchange=()=>cgo.disabled=!cbox.checked;cgo.onclick=()=>{cgo.textContent='✓ Agreed';cgo.classList.add('g');cgo.disabled=true};
+let ct=0;hooks[6]={enter(){doc.scrollTop=0;cbar.style.width='0';cbar.style.background='';cbox.checked=false;cbox.disabled=true;clab.style.color='#aaa';cgo.disabled=true;cgo.textContent='Agree and continue';cgo.classList.remove('g')}};
+
+/* small things */
+const otp=document.getElementById('otp'),ow=document.getElementById('otpw'),om=document.getElementById('omsg'),mv=document.getElementById('mv'),mob=document.getElementById('mob');
+otp.innerHTML=Array.from({length:6},()=>'<input inputmode="numeric" maxlength="1" aria-label="OTP digit">').join('');const oi=[...otp.children];
+mob.oninput=()=>{mob.value=mob.value.replace(/\D/g,'').slice(0,10);mv.disabled=!/^[6-9]\d{9}$/.test(mob.value)};
+mv.onclick=()=>{ow.hidden=false;oi.forEach(x=>{x.value='';x.disabled=false});oi[0].focus();om.className='';om.textContent='Enter the 6-digit code. Valid for 2:00'};
+oi.forEach((x,i)=>{x.oninput=()=>{x.value=x.value.replace(/\D/g,'').slice(-1);if(x.value&&i<5)oi[i+1].focus();const v=oi.map(y=>y.value).join('');if(v.length===6){if(v==='123456'){om.className='ok';om.textContent='✓ Mobile verified, right here. No extra screen.';oi.forEach(y=>y.disabled=true);mv.textContent='✓';mv.disabled=true;mv.classList.add('g')}else{om.className='bad';om.textContent='Incorrect code. 2 tries left.';oi.forEach(y=>y.value='');oi[0].focus()}}};x.onkeydown=e=>{if(e.key==='Backspace'&&!x.value&&i>0)oi[i-1].focus()}});
+document.querySelectorAll('#purp button').forEach(b=>b.onclick=()=>b.classList.toggle('on'));
+const IF={HDFC0001234:['HDFC Bank','Nariman Point, Mumbai'],ICIC0000456:['ICICI Bank','Andheri East, Mumbai'],SBIN0007890:['State Bank of India','Fort, Mumbai']};
+const ifsc=document.getElementById('ifsc');ifsc.oninput=()=>{ifsc.value=ifsc.value.toUpperCase();const h=IF[ifsc.value];document.getElementById('bank').value=h?h[0]:'';document.getElementById('branch').value=h?h[1]:'';ifsc.style.borderColor=ifsc.value.length===11&&!h?'#C8412F':''};
+
+/* gallery */
+const G=[['login','Login, with the code checked where you type it'],['product','Pick a loan, each one explained first'],['kyc','KYC, one status card per holder'],['upload','Documents, uploaded once for many purposes']];
+const gal=document.getElementById('gal'),gn=document.getElementById('gnav');let gi=0,gt=null;
+gal.innerHTML=G.map(g=>`<div class="g"><img src="img/${g[0]}.jpg" alt="Live LAS screen: ${g[1]}"></div>`).join('');gn.innerHTML=G.map((g,i)=>`<button>${['Login','Products','KYC','Documents'][i]}</button>`).join('');
+const gs=[...gal.children],gb=[...gn.children];
+function fitG(){const h=gal.clientHeight-70;gs.forEach((g,i)=>{const img=g.querySelector('img');const r=img.naturalWidth?img.naturalHeight/img.naturalWidth:.6;const w=Math.min(gal.clientWidth*.66,h/r);g.style.width=w+'px'})}
+function showG(i){gi=(i+G.length)%G.length;gs.forEach((g,k)=>{let d=k-gi;if(d>2)d-=G.length;if(d<-1)d+=G.length;g.style.transform=`translate(-50%,calc(-50% - 30px)) translateX(${d*34}%) translateZ(${-Math.abs(d)*380}px) rotateY(${-d*22}deg)`;g.style.zIndex=10-Math.abs(d);g.style.opacity=Math.abs(d)>1?0:1;g.style.filter=d?'brightness(.9) saturate(.7)':'none'});gb.forEach((b,k)=>b.classList.toggle('on',k===gi))}
+gs.forEach((g,i)=>g.onclick=()=>{clearInterval(gt);showG(i===gi?i+1:i)});gb.forEach((b,i)=>b.onclick=()=>{clearInterval(gt);showG(i)});
+gs.forEach(g=>g.querySelector('img').addEventListener('load',fitG));new ResizeObserver(fitG).observe(gal);
+hooks[8]={enter(){fitG();showG(0);if(!RM)gt=setInterval(()=>showG(gi+1),3200)},leave:()=>clearInterval(gt)};
+
+/* questions */
+const QA=[['What was wrong with the old experience?','It was a long loan form spread over many screens, with four just to log in, and partner checks that left people staring at a spinner.'],['How did you decide what not to redesign?','I mapped all 17 screens first. Three worked fine or ran in the background, so I left them alone to keep risk low on a live product.'],['Where did you add friction on purpose?','Consent. The box stays locked until the terms are scrolled to the end, because the pledge puts the borrower\u2019s investments on the line.'],['How did you work within fixed APIs?','Every state was designed around data the APIs already returned. The revamp was front end only.']];
+const qa=document.getElementById('qa');qa.innerHTML=QA.map((q,i)=>`<div><button aria-expanded="false">${q[0]}<i>+</i></button><p>${q[1]}</p></div>`).join('');
+qa.querySelectorAll('button').forEach(b=>b.onclick=()=>{const o=b.getAttribute('aria-expanded')!=='true';b.setAttribute('aria-expanded',o);b.querySelector('i').textContent=o?'−':'+';b.nextElementSibling.classList.toggle('open',o)});
+
+const h=parseInt((location.hash||'').slice(1),10);track.style.transition='none';go(h>=1&&h<=N?h-1:0);requestAnimationFrame(()=>requestAnimationFrame(()=>track.style.transition=''));
+}
+</script>
+</body>
+</html>

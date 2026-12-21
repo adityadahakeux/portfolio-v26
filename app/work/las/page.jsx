@@ -1,4 +1,7 @@
-import LasCase from '@/components/fintech/LasCase';
+import FullDeck from '@/components/FullDeck';
+
+// LAS opens as a full-page interactive presentation.
+// The deck files live in /public/decks/las/.
 
 export const metadata = {
   alternates: { canonical: '/work/las' },
@@ -14,5 +17,5 @@ import { workBySlug } from '@/content/work';
 
 export default function Page() {
   const w = workBySlug('las');
-  return (<><JsonLd data={[caseLd(w), crumbLd(w)]} /><LasCase /></>);
+  return (<><JsonLd data={[caseLd(w), crumbLd(w)]} /><FullDeck title="Loan Against Securities · case study" src="/decks/las/index.html" bg="#F4F0E6" /></>);
 }
