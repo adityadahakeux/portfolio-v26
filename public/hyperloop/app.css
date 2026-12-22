@@ -15,7 +15,7 @@ body{margin:0;color:#fff;font:16px/24px 'Reddit Sans',system-ui,sans-serif;-webk
 .line-under{stroke:#04102E;stroke-opacity:.35;stroke-width:9}.line{stroke:#fff;stroke-opacity:.8;stroke-width:3.5}
 .route-under{stroke:#fff;stroke-width:12}.route{stroke:var(--blue);stroke-width:6}
 .st{fill:var(--ink);stroke:#fff;stroke-width:4}.st.on{fill:var(--blue)}
-.pod{fill:#fff;stroke:var(--ink);stroke-width:4}
+.pod{position:absolute;left:-23px;top:-11px;box-sizing:border-box;width:46px;height:22px;border:4px solid var(--ink);border-radius:11px;background:#fff;will-change:transform}
 .tag{position:absolute;box-sizing:border-box;margin:0;padding:8px 0;border:0;background:none;color:#fff;font:600 15px/20px 'Reddit Sans',system-ui,sans-serif;text-shadow:0 1px 2px rgba(3,24,40,.7),0 0 12px rgba(3,24,40,.5);white-space:nowrap}
 button.tag{cursor:pointer;text-decoration:underline transparent;text-underline-offset:4px;transition:text-decoration-color .16s}button.tag:hover{text-decoration-color:#fff}
 .tag em{font-style:normal;font-weight:400;margin-left:8px}
@@ -32,11 +32,14 @@ button.tag{cursor:pointer;text-decoration:underline transparent;text-underline-o
 .stage{position:absolute;right:max(56px,4.4vw);top:50%;transform:translateY(-50%);outline:none}
 .phone{--sheet:404px;--foot:34px;--crop:0px;--turn:calc(var(--H) - 464px);position:relative;width:calc(412px*var(--k));height:calc((var(--H) + 22px)*var(--k))}
 .glass{position:absolute;left:0;top:0;width:390px;height:var(--H);border:11px solid #0A0D18;border-radius:59px;background:#0A0D18;overflow:hidden;transform:scale(var(--k));transform-origin:0 0;box-shadow:0 0 0 1.5px #5C6680,0 32px 64px -8px rgba(2,18,32,.6),0 8px 20px rgba(2,18,32,.35)}
-.glass>div{width:390px;height:var(--H)}
+.pane{position:absolute;left:0;top:0;width:390px;height:var(--H)}.pane.old{pointer-events:none}
+.say{position:absolute;left:0;right:0;bottom:calc(var(--foot) + 76px);z-index:8;margin:0;display:flex;justify-content:center;pointer-events:none}.say span{padding:10px 16px;border-radius:14px;background:var(--ink);color:#fff;font:600 15px/20px 'Reddit Sans',system-ui,sans-serif;box-shadow:0 6px 20px rgba(4,16,46,.35);animation:say .24s var(--ease) both}@keyframes say{from{opacity:0;transform:translateY(8px)}}
 .stack>*{flex:none}
 .cover{display:none}
-@keyframes hl3Screen{from{opacity:0;transform:translateY(10px)}}
-.hl3-screen{animation:hl3Screen .34s cubic-bezier(.2,.8,.2,1)}
+.pane.in,.pane.old{will-change:transform;animation:.4s cubic-bezier(.32,.72,0,1) both}
+.pane.in{animation-name:fromRight;z-index:2}.pane.old{animation-name:toLeft}.pane.in.back{animation-name:fromLeft;z-index:0}.pane.old.back{animation-name:toRight;z-index:2}
+@keyframes fromRight{from{transform:translate3d(100%,0,0)}}@keyframes toLeft{to{transform:translate3d(-28%,0,0)}}@keyframes fromLeft{from{transform:translate3d(-28%,0,0)}}@keyframes toRight{to{transform:translate3d(100%,0,0)}}
+.glass [role=img]:active{cursor:grabbing!important}
 
 /* The booking as a line with six stops. The pod waits at the stop you are on. */
 .why{position:absolute;left:47.5vw;top:max(28px,calc(50% - 292px));width:calc(100vw - 47.5vw - max(56px,4.4vw) - var(--pw) - 36px);max-width:352px}
@@ -50,10 +53,11 @@ button.tag{cursor:pointer;text-decoration:underline transparent;text-underline-o
 .mark{position:absolute;left:4px;top:0;z-index:1;box-sizing:border-box;width:18px;height:28px;border:2px solid var(--ink);border-radius:9px;background:#fff;box-shadow:0 2px 6px rgba(2,18,32,.5);transition:transform .45s var(--ease)}
 .note{padding:5px 0 16px 46px}
 .note p{margin:12px 0 0;color:var(--soft)}.note b{color:#fff;font-weight:600}.note small{display:block;font-size:14px;line-height:20px;color:#A9CBD9}
-.note p.ask{margin:0;gap:0;color:#fff;font:700 30px/34px 'Schibsted Grotesk',system-ui,sans-serif;letter-spacing:-.015em}
+.note .ask{margin:0;color:#fff;font:700 30px/34px 'Schibsted Grotesk',system-ui,sans-serif;letter-spacing:-.015em}
+@keyframes word{from{opacity:0;filter:blur(5px);transform:translateY(10px)}}.ask span{display:inline-block;white-space:pre;animation:word .42s var(--ease) both}
 .note p.play{color:#fff}.note .play b{color:var(--sun);margin-right:4px}
 .note .out{font-size:15px;line-height:22px;color:#A9CBD9}
-@media(min-width:680px) and (max-height:760px){.note .out{display:none}.why li>button{height:36px}.note p.ask{font-size:26px;line-height:30px}.intro{bottom:32px}}
+@media(min-width:680px) and (max-height:760px){.note .out{display:none}.why li>button{height:36px}.note .ask{font-size:26px;line-height:30px}.intro{bottom:32px}}
 
 @media(max-width:1399px){.by{white-space:normal}}
 /* Between a phone and a laptop: words left, phone right, open sea behind. */
@@ -69,7 +73,7 @@ button.tag{cursor:pointer;text-decoration:underline transparent;text-underline-o
   .page{height:auto;min-height:0;padding-bottom:48px;display:flex;flex-direction:column}.why{order:3}.stage{order:2}
   .map{left:-4vw;top:0;width:170vw;transform:none;-webkit-mask-image:linear-gradient(#000 78%,transparent);mask-image:linear-gradient(#000 78%,transparent)}.map svg{display:block}
   .tag{display:block;font-size:14px}.tag-mol,.tag-lan,button.tag:not([aria-pressed=true]){display:none}.tag-hnl{display:block;transform:translate(calc(-100% - 20px),-20px)}.tag-kah{transform:translate(28px,-16px)}
-  .route-under{stroke-width:18}.route{stroke-width:9}.line{stroke-width:5}.pod{stroke-width:5}
+  .route-under{stroke-width:18}.route{stroke-width:9}.line{stroke-width:5}
   .intro{position:relative;left:auto;top:auto;bottom:auto;width:auto;padding:85vw 20px 0}
   .intro h1{font-size:clamp(36px,11vw,48px)}.lead{margin-top:16px;font-size:18px;line-height:28px}
   .open{display:block;width:100%;height:56px;margin:24px 0 0;border:0;border-radius:18px;background:#fff;color:var(--ink);font:700 18px/24px 'Reddit Sans',system-ui,sans-serif;cursor:pointer}
@@ -85,15 +89,15 @@ button.tag{cursor:pointer;text-decoration:underline transparent;text-underline-o
 .phone.real{--sheet:384px;--foot:14px;--crop:46px;--turn:58px;width:calc(390px*var(--k));height:calc((var(--H) - 46px)*var(--k));overflow:hidden}
 .phone.real .glass{border:0;border-radius:0;box-shadow:none;top:calc(-46px*var(--k))}
 .phone.real .os{display:none}
-@media(prefers-reduced-motion:reduce){.hl3-screen{animation:none}.mark,.tag,.why button{transition:none!important}}
+@media(prefers-reduced-motion:reduce){.pane.in,.pane.old,.ask span,.say span{animation:none}.pane.old{visibility:hidden}.mark,.tag,.why button{transition:none!important}}
 
 /* the six screens */
 @keyframes hl3Pod{0%,8%{offset-distance:0%}92%,100%{offset-distance:100%}}
 @keyframes hl3Rise{from{transform:translateY(420px)}}
 .hl3-pod{animation:hl3Pod 5s cubic-bezier(.45,.05,.4,1) infinite}
-.hl3-map{transition:transform .7s cubic-bezier(.3,.7,.2,1)}
+
 .hl3-rise{animation:hl3Rise .36s cubic-bezier(.2,.8,.2,1)}
-@media (prefers-reduced-motion:reduce){.hl3-pod,.hl3-rise{animation:none}.hl3-map{transition:none}}
+@media (prefers-reduced-motion:reduce){.hl3-pod,.hl3-rise{animation:none}}
 @keyframes hl3Pod2{0%,8%{offset-distance:0%}92%,100%{offset-distance:100%}}
 .hl3-pod2{animation:hl3Pod2 5s cubic-bezier(.45,.05,.4,1) infinite}
 @media (prefers-reduced-motion:reduce){.hl3-pod2{animation:none}}
