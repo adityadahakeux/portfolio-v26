@@ -1,6 +1,6 @@
 @font-face{font-family:'Reddit Sans';font-weight:200 900;font-display:swap;src:url(fonts/reddit-sans-latin-wght-normal.woff2) format('woff2')}
 @font-face{font-family:'Reddit Sans';font-weight:200 900;font-display:swap;src:url(fonts/reddit-sans-latin-ext-wght-normal.woff2) format('woff2');unicode-range:U+100-2BA,U+2BD-2C5,U+2C7-2CC,U+1E00-1E9F,U+20A0-20AB,U+20AD-20C0}
-@font-face{font-family:'Schibsted Grotesk';font-weight:400 900;font-display:swap;src:url(fonts/schibsted-grotesk-latin-wght-normal.woff2) format('woff2')}
+@font-face{font-family:'Schibsted Grotesk';font-weight:400 900;font-display:swap;src:url(fonts/schibsted-grotesk-latin-wght-normal.woff2) format('woff2');unicode-range:U+0-FF,U+131,U+152-153,U+2BC,U+2C6,U+2DA,U+2DC,U+2000-206F,U+20AC,U+2122,U+2190-2193,U+2212,U+2215}
 @font-face{font-family:'Schibsted Grotesk';font-weight:400 900;font-display:swap;src:url(fonts/schibsted-grotesk-latin-ext-wght-normal.woff2) format('woff2');unicode-range:U+100-2BA,U+2BD-2C5,U+2C7-2CC,U+1E00-1E9F}
 :root{color-scheme:only light;--sea:#054459;--ink:#0B1236;--blue:#2340E8;--sun:#FFC24B;--soft:#D3E6EE;--ease:cubic-bezier(.22,1,.36,1)}
 html{background:var(--sea);-webkit-text-size-adjust:100%}
@@ -24,7 +24,7 @@ button.tag{cursor:pointer;text-decoration:underline transparent;text-underline-o
 
 .intro{position:absolute;left:48px;bottom:40px;width:min(24vw,440px)}
 .name{margin:0 0 20px;display:flex;align-items:center;gap:12px;font-size:17px;line-height:28px;font-weight:600}
-.intro h1{margin:0;font:700 clamp(40px,4.2vw,72px)/1.02 'Schibsted Grotesk',system-ui,sans-serif;letter-spacing:-.025em;text-wrap:balance}
+.intro h1{margin:0;font:700 clamp(40px,4.2vw,72px)/1.02 'Schibsted Grotesk','Reddit Sans',system-ui,sans-serif;letter-spacing:-.025em;text-wrap:balance}
 .lead{margin:20px 0 0;font-size:18px;line-height:28px;color:var(--soft);text-wrap:pretty}
 .by{margin:24px 0 0;font-size:14px;line-height:20px;color:var(--soft);white-space:nowrap}.by a{color:#fff;text-underline-offset:3px}
 .open{display:none}
@@ -57,7 +57,7 @@ button.tag{cursor:pointer;text-decoration:underline transparent;text-underline-o
 .mark{position:absolute;left:4px;top:0;z-index:1;box-sizing:border-box;width:18px;height:28px;border:2px solid var(--ink);border-radius:9px;background:#fff;box-shadow:0 2px 6px rgba(2,18,32,.5);transition:transform .45s var(--ease)}
 .note{padding:5px 0 16px 46px}
 .note p{margin:12px 0 0;color:var(--soft)}.note b{color:#fff;font-weight:600}.note small{display:block;font-size:14px;line-height:20px;color:#A9CBD9}
-.note .ask{margin:0;color:#fff;font:700 30px/34px 'Schibsted Grotesk',system-ui,sans-serif;letter-spacing:-.015em}
+.note .ask{margin:0;color:#fff;font:700 30px/34px 'Schibsted Grotesk','Reddit Sans',system-ui,sans-serif;letter-spacing:-.015em}
 @keyframes word{from{opacity:0;filter:blur(5px);transform:translateY(10px)}}.ask span{display:inline-block;white-space:pre;animation:word .42s var(--ease) both}
 .note p.play{color:#fff}.note .play b{color:var(--sun);margin-right:4px}
 .note .out{font-size:15px;line-height:22px;color:#A9CBD9}
@@ -76,7 +76,7 @@ button.tag{cursor:pointer;text-decoration:underline transparent;text-underline-o
 @media(max-width:679px){
   .page{height:auto;min-height:0;padding-bottom:48px;display:flex;flex-direction:column}.why{order:3}.stage{order:2}
   .map{left:-4vw;top:0;width:170vw;transform:none;-webkit-mask-image:linear-gradient(#000 78%,transparent);mask-image:linear-gradient(#000 78%,transparent)}.map svg{display:block}
-  .tag{display:block;font-size:14px}.tag-mol,.tag-lan,button.tag:not([aria-pressed=true]){display:none}.tag-hnl{display:block;transform:translate(calc(-100% - 20px),-20px)}.tag-kah{transform:translate(28px,-16px)}
+  .tag{display:block;font-size:14px}button.tag:not([aria-pressed=true]){display:none}.tag-hnl{display:block;transform:translate(calc(-100% - 20px),-20px)}.tag-kah{transform:translate(28px,-16px)}
   .route-under{stroke-width:18}.route{stroke-width:9}.line{stroke-width:5}
   .intro{position:relative;left:auto;top:auto;bottom:auto;width:auto;padding:85vw 20px 0}
   .intro h1{font-size:clamp(36px,11vw,48px)}.lead{margin-top:16px;font-size:18px;line-height:28px}
@@ -96,12 +96,16 @@ button.tag{cursor:pointer;text-decoration:underline transparent;text-underline-o
 @media(prefers-reduced-motion:reduce){.pane.in,.pane.old,.ask span,.say span{animation:none}.pane.old{visibility:hidden}.mark,.tag,.why button{transition:none!important}}
 
 /* the six screens */
+.hl3-slide{transition:transform .22s cubic-bezier(.2,.8,.2,1)}
+.hl3-range:focus-visible{opacity:1!important;outline:2px solid #2340E8;outline-offset:2px;border-radius:16px;background:none;-webkit-appearance:none;appearance:none}.hl3-range::-webkit-slider-thumb{-webkit-appearance:none;width:48px;height:44px;opacity:0}.hl3-range::-moz-range-thumb{width:48px;height:44px;border:0;opacity:0}
+.hl3-name:focus{outline:2px solid #2340E8;outline-offset:-2px}
+.hl3-fold{transition:grid-template-rows .26s cubic-bezier(.2,.8,.2,1),visibility .26s}
 @keyframes hl3Pod{0%,8%{offset-distance:0%}92%,100%{offset-distance:100%}}
 @keyframes hl3Rise{from{transform:translateY(420px)}}
 .hl3-pod{animation:hl3Pod 5s cubic-bezier(.45,.05,.4,1) infinite}
 
 .hl3-rise{animation:hl3Rise .36s cubic-bezier(.2,.8,.2,1)}
-@media (prefers-reduced-motion:reduce){.hl3-pod,.hl3-rise{animation:none}}
+@media (prefers-reduced-motion:reduce){.hl3-fold,.hl3-slide{transition:none}.hl3-pod,.hl3-rise{animation:none}}
 @keyframes hl3Pod2{0%,8%{offset-distance:0%}92%,100%{offset-distance:100%}}
 .hl3-pod2{animation:hl3Pod2 5s cubic-bezier(.45,.05,.4,1) infinite}
 @media (prefers-reduced-motion:reduce){.hl3-pod2{animation:none}}
