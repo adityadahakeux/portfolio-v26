@@ -31,7 +31,11 @@ button.tag{cursor:pointer;text-decoration:underline transparent;text-underline-o
 
 .stage{position:absolute;right:max(56px,4.4vw);top:50%;transform:translateY(-50%);outline:none}
 .phone{--sheet:404px;--foot:34px;--crop:0px;--turn:calc(var(--H) - 464px);position:relative;width:calc(412px*var(--k));height:calc((var(--H) + 22px)*var(--k))}
-.glass{position:absolute;left:0;top:0;width:390px;height:var(--H);border:11px solid #0A0D18;border-radius:59px;background:#0A0D18;overflow:hidden;transform:scale(var(--k));transform-origin:0 0;box-shadow:0 0 0 1.5px #5C6680,0 32px 64px -8px rgba(2,18,32,.6),0 8px 20px rgba(2,18,32,.35)}
+/* The buttons on the sides of the phone. */
+.phone:not(.real)::before,.phone:not(.real)::after{content:"";position:absolute;width:calc(4px*var(--k));border-radius:2px}
+.phone:not(.real)::before{left:calc(-2px*var(--k));top:calc(168px*var(--k));height:calc(204px*var(--k));background:linear-gradient(#7F889E,#7F889E) 0 0/100% 16%,linear-gradient(#7F889E,#7F889E) 0 41%/100% 31%,linear-gradient(#7F889E,#7F889E) 0 100%/100% 31%;background-repeat:no-repeat}
+.phone:not(.real)::after{right:calc(-2px*var(--k));top:calc(252px*var(--k));height:calc(100px*var(--k));background:#7F889E}
+.glass{position:absolute;left:calc(3px*var(--k));top:calc(3px*var(--k));width:390px;height:var(--H);border:8px solid #05070D;border-radius:62px;background:#0A0D18;overflow:hidden;transform:scale(var(--k));transform-origin:0 0;box-shadow:0 0 0 1px #2A3142,0 0 0 2.5px #8C95AB,0 0 0 3px #4A5268,0 32px 64px -8px rgba(2,18,32,.6),0 8px 20px rgba(2,18,32,.35)}
 .pane{position:absolute;left:0;top:0;width:390px;height:var(--H)}.pane.old{pointer-events:none}
 .say{position:absolute;left:0;right:0;bottom:calc(var(--foot) + 76px);z-index:8;margin:0;display:flex;justify-content:center;pointer-events:none}.say span{padding:10px 16px;border-radius:14px;background:var(--ink);color:#fff;font:600 15px/20px 'Reddit Sans',system-ui,sans-serif;box-shadow:0 6px 20px rgba(4,16,46,.35);animation:say .24s var(--ease) both}@keyframes say{from{opacity:0;transform:translateY(8px)}}
 .stack>*{flex:none}
@@ -79,7 +83,7 @@ button.tag{cursor:pointer;text-decoration:underline transparent;text-underline-o
   .open{display:block;width:100%;height:56px;margin:24px 0 0;border:0;border-radius:18px;background:#fff;color:var(--ink);font:700 18px/24px 'Reddit Sans',system-ui,sans-serif;cursor:pointer}
   .by{margin-top:16px;white-space:normal}
   .stage{position:relative;right:auto;top:auto;transform:none;margin:40px auto 0;width:max-content}
-  .cover{display:block;position:absolute;inset:0;padding:0;border:0;border-radius:56px;background:none;cursor:pointer}
+  .cover{display:block;position:absolute;inset:0;padding:0;border:0;border-radius:64px;background:none;cursor:pointer}
   .why{position:relative;left:auto;bottom:auto;width:auto;max-width:none;margin:40px 20px 0}.why li>button{height:48px}
 }
 .is-full,.is-full body{overflow:hidden}
@@ -87,7 +91,7 @@ button.tag{cursor:pointer;text-decoration:underline transparent;text-underline-o
 .strip{box-sizing:border-box;flex:none;width:100%;height:36px;padding:0 16px;display:flex;align-items:center;justify-content:space-between;font-size:14px;line-height:20px;color:var(--soft)}
 .strip button{height:36px;margin-left:-8px;padding:0 8px;border:0;background:none;color:#fff;font:600 14px/20px 'Reddit Sans',system-ui,sans-serif;display:flex;align-items:center;gap:8px;cursor:pointer}
 .phone.real{--sheet:384px;--foot:14px;--crop:46px;--turn:58px;width:calc(390px*var(--k));height:calc((var(--H) - 46px)*var(--k));overflow:hidden}
-.phone.real .glass{border:0;border-radius:0;box-shadow:none;top:calc(-46px*var(--k))}
+.phone.real .glass{left:0;border:0;border-radius:0;box-shadow:none;top:calc(-46px*var(--k))}
 .phone.real .os{display:none}
 @media(prefers-reduced-motion:reduce){.pane.in,.pane.old,.ask span,.say span{animation:none}.pane.old{visibility:hidden}.mark,.tag,.why button{transition:none!important}}
 
