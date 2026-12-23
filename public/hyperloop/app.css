@@ -113,7 +113,6 @@ button.tag{cursor:pointer;text-decoration:underline transparent;text-underline-o
 .walk button{flex:none;height:42px;border:0;border-radius:13px;font:700 16px/20px 'Reddit Sans',system-ui,sans-serif;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px;transition:background .16s,color .16s,transform .16s}.walk button:active{transform:scale(.97)}
 .walk .back{width:42px;background:none;color:#fff}.walk .back:hover{background:rgba(255,255,255,.12)}.walk .back:disabled{color:#6E93A5;cursor:default;background:none}
 .walk .next{padding:0 16px 0 18px;background:#fff;color:var(--ink)}.walk .next:hover{background:var(--sun)}.walk .next svg{transition:transform .2s var(--ease)}.walk .next:hover svg{transform:translateX(3px)}
-@media(min-width:1240px) and (max-width:1359px){.walk .next{padding:0 12px 0 14px;font-size:15px;gap:7px}.walk .back{width:34px}.walk{gap:2px}}
 .walk.first .next{animation:nudge 1.9s 1.6s var(--ease) 3}@keyframes nudge{0%,55%,100%{box-shadow:0 0 0 0 rgba(255,194,75,0)}20%{box-shadow:0 0 0 7px rgba(255,194,75,.5)}}
 .steps>ol>li>button em{margin-left:auto;padding:0 10px;border-radius:9px;background:rgba(255,255,255,.14);color:#fff;font:600 13px/22px 'Reddit Sans',system-ui,sans-serif;opacity:0;transform:translateX(-6px);transition:opacity .16s,transform .16s}.steps>ol>li>button:hover em,.steps>ol>li>button:focus-visible em{opacity:1;transform:none}
 .route.back{stroke:var(--sun)}
@@ -152,6 +151,12 @@ button.tag{cursor:pointer;text-decoration:underline transparent;text-underline-o
 .stage.full.one{background:#0A1712}.full .shopfront img{width:auto;height:112%;margin:-4% 0 0 -40%}.full .shopfront::after{background:rgba(7,18,14,.62)}.full .side{position:relative}.full.one .phone.real{height:calc(100svh - 60px)}
 @media(min-width:680px) and (max-width:1239px){.sides{position:relative;left:auto;bottom:auto;width:auto;max-width:400px;grid-row:1/3;align-self:end}.shopfront{position:fixed}.shopfront img{width:max(190vw,170svh)}.shopfront .k0{margin-left:-42vw}.shopfront .k1{margin-left:-29vw}.shopfront .k2{margin-left:-38vw}}
 @media(prefers-reduced-motion:reduce){.walk.first .next,.shopfront,.two .side.shop{animation:none}.pane.in,.pane.old,.ask span,.say span{animation:none}.pane.old{visibility:hidden}.mark,.tag,.why button{transition:none!important}}
+/* the step row follows the width of its own column, not of the window */
+.why{container-type:inline-size}
+@container (max-width:292px){.walk{gap:2px}.walk .back{width:34px}.walk .next{padding:0 12px 0 14px;font-size:15px;gap:7px}}
+@container (max-width:257px){.walk .next svg{display:none}.walk .next{padding:0 14px}}
+@container (max-width:236px){.walk .next{padding:0 9px}.walk p{font-size:14px}}
+@media(min-width:1240px) and (max-width:1339px) and (min-height:701px) and (max-height:860px){.note p{margin-top:7px;font-size:15px;line-height:21px}.note small{font-size:13px;line-height:18px}.steps>ol>li>button{height:30px}}
 
 /* the six screens */
 .hl3-slide{transition:transform .22s cubic-bezier(.2,.8,.2,1)}
