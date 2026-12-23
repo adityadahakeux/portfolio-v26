@@ -90,7 +90,7 @@ export default function HeroDesk() {
                   <img className="dk-logo" src="/logos/ebixcash-color.png" alt="EBIXCash" />
                   <span className="dk-ph" aria-hidden="true"><span>🧑‍💻</span></span>
                   <b>ADITYA DAHAKE</b>
-                  <em className="mono">PRODUCT DESIGNER</em>
+                  <em className="mono dk-role">SENIOR PRODUCT DESIGNER</em>
                   <em className="mono">ENTERPRISE · FINTECH</em>
                   <span className="dk-bar" aria-hidden="true" />
                   <em className="mono dk-id">ID · AD-2026</em>

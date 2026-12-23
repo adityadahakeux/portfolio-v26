@@ -117,7 +117,7 @@ function Conversation({ onHover = () => {} }) {
       </div>
       {!role && (
         <motion.div className="msg from-me msg-hello" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, delay: 0.9, ease: EASE }}>
-          <p>Namaste{greet ? `, ${greet}` : ''}. I&apos;m Aditya, a product designer working across enterprise, fintech and field operations. What are you hiring for? I&apos;ll put the most relevant work first.</p>
+          <p>Namaste{greet ? `, ${greet}` : ''}. I&apos;m Aditya, a senior product designer working across enterprise, fintech and field operations. What are you hiring for? I&apos;ll put the most relevant work first.</p>
         </motion.div>
       )}
 

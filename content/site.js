@@ -2,7 +2,7 @@
 
 export const PERSON = {
   name: 'Aditya Dahake',
-  role: 'Product Designer',
+  role: 'Senior Product Designer',
   city: 'Mumbai',
   // Put a portrait in /public (e.g. /aditya.jpg) and set this path to show your face in the hero.
   photo: null,

@@ -14,22 +14,22 @@ import { Nav, StatusBar } from '@/components/Chrome';
 
 export const metadata = {
   metadataBase: new URL('https://adityadahake.com'),
-  title: { default: 'Aditya Dahake — Product Designer (Fintech, Enterprise SaaS) in Mumbai', template: '%s' },
+  title: { default: 'Aditya Dahake — Senior Product Designer (Fintech, Enterprise SaaS) in Mumbai', template: '%s' },
   alternates: { canonical: '/' },
-  description: 'Product Designer designing systems people depend on: wealth platforms at EBIXCash, field-force operations, embedded credit, smart infrastructure and government platforms.',
-  keywords: ['Product Designer', 'UX Designer', 'UI/UX Designer', 'Enterprise UX', 'Fintech', 'Wealth management', 'Loan against securities', 'Design systems', 'Field-force apps', 'Aditya Dahake', 'EBIXCash', 'Mumbai'],
+  description: 'Senior Product Designer designing systems people depend on: wealth platforms at EBIXCash, field-force operations, embedded credit, smart infrastructure and government platforms.',
+  keywords: ['Senior Product Designer', 'Product Designer', 'UX Designer', 'UI/UX Designer', 'Enterprise UX', 'Fintech', 'Wealth management', 'Loan against securities', 'Design systems', 'Field-force apps', 'Aditya Dahake', 'EBIXCash', 'Mumbai'],
   authors: [{ name: 'Aditya Dahake' }],
   // What WhatsApp, LinkedIn, Slack and Teams print under the share card.
   // Short on purpose: WhatsApp shows about two lines.
   openGraph: {
     type: 'website', locale: 'en_IN', url: '/',
-    title: 'Aditya Dahake — Product Designer, fintech & enterprise',
+    title: 'Aditya Dahake — Senior Product Designer, fintech & enterprise',
     description: '4 years across enterprise SaaS, fintech and field operations. Currently at EBIXCash, Mumbai.',
     siteName: 'Aditya Dahake',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Aditya Dahake — Product Designer, fintech & enterprise',
+    title: 'Aditya Dahake — Senior Product Designer, fintech & enterprise',
     description: '4 years across enterprise SaaS, fintech and field operations. Currently at EBIXCash, Mumbai.',
   },
   robots: { index: true, follow: true },

@@ -1,6 +1,6 @@
 # Aditya Dahake
 
-> Aditya Dahake is a Product Designer based in Mumbai, India, with 4 years of experience designing enterprise SaaS, fintech and field-operations products. He currently designs at EBIXCash. He is open to product design roles.
+> Aditya Dahake is a Senior Product Designer based in Mumbai, India, with 4 years of experience designing enterprise SaaS, fintech and field-operations products. He currently designs at EBIXCash. He is open to product design roles.
 
 ## Contact
 - Email: adityadahake.ux@gmail.com
@@ -15,7 +15,7 @@
 - [TruMac](https://adityadahake.com/work/trumac): a B2B procurement app for construction merchants with GST verification and a revolving credit line.
 
 ## Key facts
-- Role: Product Designer
+- Role: Senior Product Designer
 - Experience: 4 years
 - Current employer: EBIXCash Technologies, Mumbai
 - Domains: fintech and wealth, enterprise SaaS, operations and gov-tech, mobile and marketplaces

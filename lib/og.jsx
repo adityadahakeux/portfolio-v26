@@ -29,7 +29,7 @@ export function homeCard(logo) {
       </div>
       <div style={{ display: 'flex', flexDirection: 'column' }}>
         <div style={{ fontSize: 104, fontWeight: 700, lineHeight: 1.0, letterSpacing: -4 }}>Aditya Dahake</div>
-        <div style={{ fontSize: 50, fontWeight: 600, lineHeight: 1.1, letterSpacing: -1.5, color: '#FF5A28', marginTop: 12 }}>Product Designer</div>
+        <div style={{ fontSize: 50, fontWeight: 600, lineHeight: 1.1, letterSpacing: -1.5, color: '#FF5A28', marginTop: 12 }}>Senior Product Designer</div>
         <div style={{ marginTop: 18, fontSize: 30, color: '#a8a296' }}>Enterprise SaaS, fintech and field operations · 4 years</div>
       </div>
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end' }}>
@@ -41,7 +41,7 @@ export function homeCard(logo) {
               <div style={{ fontSize: 15, letterSpacing: 2, color: GOLD }}>NOW</div>
               {logo ? <img src={logo} height={44} style={{ height: 44 }} /> : null}
             </div>
-            <div style={{ fontSize: 17, fontWeight: 600 }}>Product Designer · Open to roles</div>
+            <div style={{ fontSize: 17, fontWeight: 600 }}>Senior Product Designer · Open to roles</div>
           </div>
           <div style={{ display: 'flex', flexDirection: 'column', justifyContent: 'center', width: 130, padding: '0 16px', fontSize: 15, lineHeight: 1.3, color: '#4a4636' }}>
             <div style={{ fontSize: 13, letterSpacing: 2, color: GOLD, marginBottom: 6 }}>FARE</div>
@@ -68,7 +68,7 @@ export function caseCard({ name, title, plain, accent, kicker }) {
         {plain && <div style={{ marginTop: 24, fontSize: 28, color: MUTED, maxWidth: 1000, lineHeight: 1.3 }}>{plain}</div>}
       </div>
       <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 28, color: MUTED }}>
-        <span style={{ color: INK, fontWeight: 600 }}>Aditya Dahake · Product Designer</span>
+        <span style={{ color: INK, fontWeight: 600 }}>Aditya Dahake · Senior Product Designer</span>
         <span>adityadahake.com</span>
       </div>
     </div>

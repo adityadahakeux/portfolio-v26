@@ -308,7 +308,7 @@ export default function LasCase() {
           intro="Hi. This is Digital LAS, the loan-against-securities journey I revamped. Ask me something, or try the portfolio on the right."
           questions={QUESTIONS}
           Stage={PledgeStage}
-          meta={[['Company', 'EBIXCash'], ['Role', 'Product designer · UI revamp'], ['Scope', '17 screens · web'], ['Users', 'Investors who borrow against holdings']]}
+          meta={[['Company', 'EBIXCash'], ['Role', 'Senior product designer · UI revamp'], ['Scope', '17 screens · web'], ['Users', 'Investors who borrow against holdings']]}
         />
 
         <Chapter id="l-hard" no="01" kicker="What made it hard" title={<>A live product, <em className="serif">rebuilt in place.</em></>}>

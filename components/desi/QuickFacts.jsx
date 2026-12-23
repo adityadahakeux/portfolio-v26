@@ -14,7 +14,7 @@ export default function QuickFacts() {
             <div className="tkt-nm">
               <small className="mono">PASSENGER</small>
               <b>{PERSON.name}</b>
-              <span>Product Designer · enterprise, fintech and field-ops products</span>
+              <span>Senior Product Designer · enterprise, fintech and field-ops products</span>
             </div>
             <dl className="tkt-grid">
               <div><dt className="mono">NOW</dt><dd><img src="/logos/ebixcash-color.png" alt="EBIXCash" /></dd></div>

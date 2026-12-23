@@ -1438,6 +1438,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .dk-face b{display:block;font-size:13px;margin-top:9px;letter-spacing:.02em}
 .dk-face em{display:block;font-style:normal;font-size:9px;letter-spacing:.1em;color:#6d6a62;margin-top:2px}
 .dk-bar{display:block;height:22px;margin:9px 16px 0;background:repeating-linear-gradient(90deg,#161512 0 2px,transparent 2px 4px,#161512 4px 5px,transparent 5px 8px)}
+.dk-face em.dk-role{letter-spacing:.02em;white-space:nowrap}
 .dk-face em.dk-id{margin-top:5px;color:#161512;letter-spacing:.16em}
 .dk-backf small{display:block;margin:28px 0 4px;font-size:9px;letter-spacing:.14em;color:#FF5A28;font-weight:700}
 .dk-backf dl{padding:0 16px;text-align:left}

@@ -248,7 +248,7 @@ export default function GammaCase() {
           intro="Hi. This is MoneyWare One, the wealth-management platform I design at EBIXCash. Ask me anything below, and watch the screen."
           questions={QUESTIONS}
           Stage={GammaStage}
-          meta={[['Company', 'EBIXCash Technologies'], ['Role', 'Product designer'], ['Product', 'Wealth management · mutual funds'], ['Status', 'Ongoing']]}
+          meta={[['Company', 'EBIXCash Technologies'], ['Role', 'Senior product designer'], ['Product', 'Wealth management · mutual funds'], ['Status', 'Ongoing']]}
         />
 
         <Chapter id="g-hard" no="01" kicker="What made it hard" title={<>One platform, many clients, <em className="serif">one designer.</em></>}>

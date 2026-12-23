@@ -21,7 +21,7 @@ export const WORK = [
     thumb: '/gamma/dashboard-after.png',
     quick: {
       problem: 'Money decisions, on screens that buried the numbers.',
-      role: 'Product designer · I also ship UI in code.',
+      role: 'Senior product designer · I also ship UI in code.',
       outcome: 'Dashboard and factsheet rebuilt; work ongoing.',
       idea: 'Design and delivery in the same hands.',
     },
@@ -41,7 +41,7 @@ export const WORK = [
     thumb: '/las/product.png',
     quick: {
       problem: 'A long journey of OTPs, KYC and pledges.',
-      role: 'Product designer · UI revamp from a 28-page brief.',
+      role: 'Senior product designer · UI revamp from a 28-page brief.',
       outcome: '17 screens, one clickable journey, before code.',
       idea: 'Two reusable parts carry the trust.',
     },

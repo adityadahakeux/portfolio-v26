@@ -16,7 +16,7 @@ export function generateMetadata({ params }) {
   const role = roleById(params.role);
   if (!role) return {};
   return {
-    title: `Aditya Dahake — Product Designer · ${role.chip}`,
+    title: `Aditya Dahake — Senior Product Designer · ${role.chip}`,
     description: role.briefing[0],
     alternates: { canonical: '/' },
   };
