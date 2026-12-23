@@ -24,13 +24,13 @@ export const metadata = {
   openGraph: {
     type: 'website', locale: 'en_IN', url: '/',
     title: 'Aditya Dahake — Product Designer, fintech & enterprise',
-    description: '3.5+ years across enterprise SaaS, fintech and field operations. Currently at EBIXCash, Mumbai.',
+    description: '4 years across enterprise SaaS, fintech and field operations. Currently at EBIXCash, Mumbai.',
     siteName: 'Aditya Dahake',
   },
   twitter: {
     card: 'summary_large_image',
     title: 'Aditya Dahake — Product Designer, fintech & enterprise',
-    description: '3.5+ years across enterprise SaaS, fintech and field operations. Currently at EBIXCash, Mumbai.',
+    description: '4 years across enterprise SaaS, fintech and field operations. Currently at EBIXCash, Mumbai.',
   },
   robots: { index: true, follow: true },
 };

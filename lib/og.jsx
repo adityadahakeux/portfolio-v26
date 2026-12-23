@@ -30,7 +30,7 @@ export function homeCard(logo) {
       <div style={{ display: 'flex', flexDirection: 'column' }}>
         <div style={{ fontSize: 104, fontWeight: 700, lineHeight: 1.0, letterSpacing: -4 }}>Aditya Dahake</div>
         <div style={{ fontSize: 50, fontWeight: 600, lineHeight: 1.1, letterSpacing: -1.5, color: '#FF5A28', marginTop: 12 }}>Product Designer</div>
-        <div style={{ marginTop: 18, fontSize: 30, color: '#a8a296' }}>Enterprise SaaS, fintech and field operations · 3.5+ years</div>
+        <div style={{ marginTop: 18, fontSize: 30, color: '#a8a296' }}>Enterprise SaaS, fintech and field operations · 4 years</div>
       </div>
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end' }}>
         <span style={{ fontSize: 30, color: '#F2EEE4', fontWeight: 600 }}>adityadahake.com</span>

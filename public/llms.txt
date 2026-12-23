@@ -1,6 +1,6 @@
 # Aditya Dahake
 
-> Aditya Dahake is a Product Designer based in Mumbai, India, with 3.5+ years of experience designing enterprise SaaS, fintech and field-operations products. He currently designs at EBIXCash. He is open to product design roles.
+> Aditya Dahake is a Product Designer based in Mumbai, India, with 4 years of experience designing enterprise SaaS, fintech and field-operations products. He currently designs at EBIXCash. He is open to product design roles.
 
 ## Contact
 - Email: adityadahake.ux@gmail.com
@@ -16,7 +16,7 @@
 
 ## Key facts
 - Role: Product Designer
-- Experience: 3.5+ years
+- Experience: 4 years
 - Current employer: EBIXCash Technologies, Mumbai
 - Domains: fintech and wealth, enterprise SaaS, operations and gov-tech, mobile and marketplaces
 - Tools: Figma, Miro, Claude, ChatGPT, Cursor, Jira, Gemini Notebook

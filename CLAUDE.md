@@ -145,7 +145,7 @@ Rule: quiet everywhere, loud in three places — the railway board (`components/
 ## Hero (merged 2026-11-26, approved as a prototype first)
 - Headline is a fill-in blank: `components/desi/HeroHeadline.jsx`. Words come from the site's own copy (people, relationship managers, HNI clients, banks, investors, borrowers, field agents, field teams, merchants, job seekers), each with its own colour. Idle: one pass through the list, then rests on "people". Hover a chip = preview, pick = locked. Full sentence is in the markup (`.sr-only`) for SEO/AEO.
 - Desk: `components/desi/HeroDesk.jsx` (markup) + `components/desi/deskEngine.js` (drag, tap-to-flip screens, per-role layouts, showreel for "Just looking", scroll drift). Screens are in `public/hero/`. Per-role screens and notebook lines are in deskEngine.js (LAYOUT, POOLS, NOTES, REEL); every screen is real work, keep it true.
-- Header line is "Product Designer · designing in Mumbai" (no years). "3.5+ years" stays only on the back of the ID badge.
+- Header line is "Product Designer · designing in Mumbai" (no years). "4 years" (owner, Dec 2026) stays only on the back of the ID badge and in the quick facts, SEO text and link previews.
 - Chat pill and chip hover use dark text on orange (white failed contrast). Chai is now a kettle pour (2.7 s).
 - Images must not be draggable inside the desk or the browser cancels our drag (handled by a dragstart guard).
 

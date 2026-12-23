@@ -99,7 +99,7 @@ export default function HeroDesk() {
                   <i className="dk-top" /><i className="dk-hole" />
                   <small className="mono">THE SHORT VERSION</small>
                   <dl>
-                    <div><dt className="mono">Experience</dt><dd>3.5+ years</dd></div>
+                    <div><dt className="mono">Experience</dt><dd>4 years</dd></div>
                     <div><dt className="mono">Now</dt><dd>EBIXCash</dd></div>
                     <div><dt className="mono">Based</dt><dd>Mumbai</dd></div>
                   </dl>

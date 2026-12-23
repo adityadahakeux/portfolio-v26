@@ -4,7 +4,7 @@ import { join } from 'node:path';
 import { homeCard, ogFonts, OG_SIZE } from '@/lib/og';
 
 // The card WhatsApp, LinkedIn and Slack show when adityadahake.com is shared.
-export const alt = 'Aditya Dahake — Product Designer, fintech and enterprise. 3.5+ years, Mumbai.';
+export const alt = 'Aditya Dahake — Product Designer, fintech and enterprise. 4 years, Mumbai.';
 export const size = OG_SIZE;
 export const contentType = 'image/png';
 

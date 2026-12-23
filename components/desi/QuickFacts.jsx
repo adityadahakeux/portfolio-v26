@@ -18,7 +18,7 @@ export default function QuickFacts() {
             </div>
             <dl className="tkt-grid">
               <div><dt className="mono">NOW</dt><dd><img src="/logos/ebixcash-color.png" alt="EBIXCash" /></dd></div>
-              <div><dt className="mono">EXPERIENCE</dt><dd>3.5+ years</dd></div>
+              <div><dt className="mono">EXPERIENCE</dt><dd>4 years</dd></div>
               <div><dt className="mono">WORKS ACROSS</dt><dd>Enterprise SaaS, fintech, field operations</dd></div>
               <div><dt className="mono">WRITE TO</dt><dd><a href={PERSON.mailto}>{PERSON.email}</a></dd></div>
             </dl>
