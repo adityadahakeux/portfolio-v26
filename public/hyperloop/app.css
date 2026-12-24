@@ -169,6 +169,14 @@ button.tag{cursor:pointer;text-decoration:underline transparent;text-underline-o
 @container (max-width:216px){.second img{display:none}}
 @media(min-width:1240px) and (max-height:700px){.sides h2{margin-bottom:12px;font-size:30px}.sides .because{font-size:16px;line-height:23px}.sides .src{margin-bottom:14px}.person{font-size:16px;line-height:23px}.person+.person{margin-top:8px}}
 
+/* The Figma prototype and design file, under the steps. Side by side where the column is wide enough. */
+.files{margin:22px 0 0;display:flex;flex-direction:column;gap:8px}.at-shop .files{display:none}
+.files a{box-sizing:border-box;height:46px;padding:0 16px;border-radius:15px;background:var(--sun);color:var(--ink);font:700 16px/20px 'Reddit Sans',system-ui,sans-serif;text-decoration:none;white-space:nowrap;display:flex;align-items:center;justify-content:space-between;gap:9px;transition:background .16s,transform .16s}
+.files a:hover{background:#fff}.files a:active{transform:scale(.98)}.files svg{flex:none;transition:transform .2s var(--ease)}.files a:hover svg{transform:translate(2px,-2px)}
+@container (min-width:320px){.files{flex-direction:row}.files a{flex:1 1 auto}}
+@media(min-width:1240px) and (max-height:760px){.files{margin-top:14px;gap:6px}.files a{height:40px;border-radius:13px;font-size:15px}}
+@media(prefers-reduced-motion:reduce){.files a,.files svg{transition:none}}
+
 /* the six screens */
 .tr{background:#E7ECFF;isolation:isolate}.tr-sub{color:#46506F}
 .tr-far{position:absolute;left:304px;top:35px;width:0;height:0}.tr-far i{position:absolute;left:-170px;top:-170px;width:340px;height:340px;box-sizing:border-box;border:3px solid #2340E8;border-radius:50%;opacity:0;animation:trGo 6s calc(var(--n)*-1.5s) linear infinite}
